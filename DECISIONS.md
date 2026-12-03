@@ -119,3 +119,32 @@ decisions are appended at the end of each section.
 - **Mock analysis marks short text `insufficient` with `mistake_type = 'none'`.**
 - **Radar axis labels wrap onto several lines**, with "(low confidence)" / "(not assessed)" on
   their own line, so all 8 axes fit at 360 px.
+
+## Tailored sets (M5)
+
+- **Picking runs in tiers across all slots** (weak units first): every slot first tries its own
+  unit (exact difficulty, then nearest, preferring the focus skill before ignoring it); only
+  then do unfilled slots use the section 6 fallbacks (seen more than 5 sets ago, same cluster,
+  numerical → MCQ). Without tiers, one unit's cluster fallback took questions a later unit
+  needed for itself.
+- **"Not seen" vs "seen more than 5 sets ago".** The first choice is a question the user has never
+  had; questions from sets older than the last 5 are the `seen_before` fallback.
+- **Two fallbacks beyond the spec, both recorded in `allocation.slots[].fallbacks`:**
+  `other_unit` (an unused question from any unit, same type) after the cluster fallback, and as
+  a last resort `repeat_recent` (the least recently seen question, same unit, then cluster, then
+  anywhere). The set only fails when the live bank has fewer than 30 questions. With the
+  76-question dev seed, the third and later sets necessarily repeat questions.
+- **When more than 4 strong-group units are unassessed** (e.g. a diagnostic quit early), each
+  still gets one slot, taken from the middle group's spare slot, then the weak group's largest
+  allocation; recorded in `allocation.rebalanced`. The weak group can then hold fewer than 18.
+- **Fewer than 6 units eligible for a numerical slot:** a unit already holding one gets a second,
+  if it has the room.
+- **Unit history** for difficulty and skill rules uses answered items: "latest mistakes" are those
+  in the newest attempt that included the unit; "most common recent mistake" looks at the last
+  3 attempts. A mistake only counts with a usable verdict (right, partial or wrong).
+- **Ordering** shuffles with a seed from the set id, then greedily takes the unit with the most
+  questions left that differs from the previous one, so no two neighbours share a unit.
+- **Job safety:** a per-user advisory lock serialises assembly; one set per source attempt
+  (re-running is a no-op once it is `ready`). A short bank stores `status = 'failed'` with the
+  debug object; a job that fails for good also records a failed set, which the dashboard and
+  report page show as "Your next set isn't ready yet".

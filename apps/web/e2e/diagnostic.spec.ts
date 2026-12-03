@@ -115,4 +115,15 @@ test("diagnostic: answer 20, skip 10, reopen 2 from review, submit; no answers l
   await page.getByRole("button", { name: /^All \(30\)/ }).click();
   await page.getByTestId("review-item").first().locator("summary").first().click();
   await expect(page.getByText("Full solution").first()).toBeVisible();
+
+  // The next set becomes ready; start it and see question 1.
+  const next = page.getByRole("button", { name: "Start your next 30" });
+  await expect(next).toBeVisible({ timeout: 20_000 });
+  await next.click();
+  await expect(page).toHaveURL(/\/test\//);
+  await expect(page.getByText("Question 1 of 30")).toBeVisible();
+  const [set2] = await sql`
+    select s.seq, s.kind, s.status, s.allocation is not null as has_debug from test_sets s
+    join attempts a on a.set_id = s.id where a.id = ${page.url().split("/test/")[1]}`;
+  expect(set2).toEqual({ seq: 2, kind: "tailored", status: "ready", has_debug: true });
 });
