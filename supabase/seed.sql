@@ -28,3 +28,428 @@ insert into units (id, name, cluster_id, class_level, sort) values ('U16', 'Opti
 insert into units (id, name, cluster_id, class_level, sort) values ('U17', 'Dual nature of matter and radiation', 'C8', 12, 17);
 insert into units (id, name, cluster_id, class_level, sort) values ('U18', 'Atoms and nuclei', 'C8', 12, 18);
 insert into units (id, name, cluster_id, class_level, sort) values ('U19', 'Electronic devices', 'C8', 12, 19);
+
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u01-e1', 'U01', 'Dimensional analysis', 'mcq', 'The energy of a photon is $E = h\nu$, where $\nu$ is its frequency. What are the dimensions of Planck''s constant $h$?', '[{"id":"A","text":"$[ML^2T^{-2}]$"},{"id":"B","text":"$[MLT^{-1}]$"},{"id":"C","text":"$[ML^2T^{-1}]$"},{"id":"D","text":"$[ML^2T^{-3}]$"}]'::jsonb, 'C', null, 0, '$h = E/\nu$. Energy has dimensions $[ML^2T^{-2}]$ and frequency has $[T^{-1}]$, so
+$$[h] = \frac{[ML^2T^{-2}]}{[T^{-1}]} = [ML^2T^{-1}].$$
+The same dimensions as angular momentum.
+
+- $[ML^2T^{-2}]$ is energy itself (forgot to divide by frequency).
+- $[MLT^{-1}]$ is linear momentum.
+- $[ML^2T^{-3}]$ is power (multiplied by frequency instead of dividing).', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u01-m1', 'U01', 'Errors in measurement', 'mcq', 'A resistance is found from $R = V/I$ with $V = (50 \pm 1)\ \text{V}$ and $I = (10 \pm 0.3)\ \text{A}$. What is the maximum percentage error in $R$?', '[{"id":"A","text":"$1\\%$"},{"id":"B","text":"$5\\%$"},{"id":"C","text":"$6\\%$"},{"id":"D","text":"$2.5\\%$"}]'::jsonb, 'B', null, 0, 'For a quotient, fractional errors add:
+$$\frac{\Delta R}{R} = \frac{\Delta V}{V} + \frac{\Delta I}{I} = \frac{1}{50} + \frac{0.3}{10} = 0.02 + 0.03 = 0.05.$$
+So the maximum error is $5\%$.
+
+- $1\%$ subtracts the errors ($3\% - 2\%$); errors never cancel in the worst case.
+- $6\%$ doubles one term.
+- $2.5\%$ averages the two errors.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u01-m2', 'U01', 'Vernier callipers and screw gauge', 'numerical', 'A screw gauge has a pitch of $0.5\ \text{mm}$ and $50$ divisions on its circular scale. With the jaws closed, the zero of the circular scale is $4$ divisions **below** the reference line (a positive zero error). When a wire is measured, the main scale reads $3\ \text{mm}$ and the circular scale reads $36$ divisions. What is the diameter of the wire, in mm?', null, null, 3.32, 0.001, 'Least count $= \dfrac{\text{pitch}}{\text{divisions}} = \dfrac{0.5\ \text{mm}}{50} = 0.01\ \text{mm}$.
+
+Zero error $= +4 \times 0.01 = +0.04\ \text{mm}$.
+
+Observed reading $= 3 + 36 \times 0.01 = 3.36\ \text{mm}$.
+
+Corrected diameter $= 3.36 - 0.04 = 3.32\ \text{mm}$.', 'medium', 'experimental', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u01-h1', 'U01', 'Dimensional analysis', 'mcq', 'The period $T$ of small oscillations of a liquid drop is assumed to depend only on the liquid''s density $\rho$, the drop''s radius $r$ and the surface tension $S$. Which expression is dimensionally correct?', '[{"id":"A","text":"$T \\propto \\sqrt{\\dfrac{S}{\\rho r^3}}$"},{"id":"B","text":"$T \\propto \\sqrt{\\dfrac{\\rho r^2}{S}}$"},{"id":"C","text":"$T \\propto \\dfrac{\\rho r^3}{S}$"},{"id":"D","text":"$T \\propto \\sqrt{\\dfrac{\\rho r^3}{S}}$"}]'::jsonb, 'D', null, 0, 'Let $T \propto \rho^a r^b S^c$ with $[\rho] = [ML^{-3}]$, $[r] = [L]$, $[S] = [MT^{-2}]$ (force per length).
+
+Matching powers of $M$, $L$, $T$:
+- $M$: $a + c = 0$
+- $L$: $-3a + b = 0$
+- $T$: $-2c = 1$
+
+So $c = -\tfrac12$, $a = \tfrac12$, $b = \tfrac32$, giving $T \propto \sqrt{\rho r^3 / S}$.
+
+- $\sqrt{S/(\rho r^3)}$ has dimensions of frequency (inverted).
+- $\sqrt{\rho r^2/S}$ has the wrong power of $r$ (dimensions $[T\,L^{-1/2}]$).
+- $\rho r^3/S$ forgets the square root (dimensions $[T^2]$).', 'hard', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u02-e1', 'U02', 'Uniformly accelerated motion', 'mcq', 'A car starts from rest and accelerates uniformly at $2\ \text{m/s}^2$ for $5\ \text{s}$. How far does it travel in this time?', '[{"id":"A","text":"$10\\ \\text{m}$"},{"id":"B","text":"$25\\ \\text{m}$"},{"id":"C","text":"$50\\ \\text{m}$"},{"id":"D","text":"$12.5\\ \\text{m}$"}]'::jsonb, 'B', null, 0, 'With $u = 0$: $s = ut + \tfrac12 at^2 = 0 + \tfrac12 (2)(5)^2 = 25\ \text{m}$.
+
+- $10\ \text{m}$ is the final speed ($at$), not a distance.
+- $50\ \text{m}$ forgets the factor $\tfrac12$.
+- $12.5\ \text{m}$ uses $\tfrac14 a t^2$.', 'easy', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u02-m1', 'U02', 'Projectile motion', 'numerical', 'A ball is thrown from level ground at $20\ \text{m/s}$ at $30^\circ$ above the horizontal. Taking $g = 10\ \text{m/s}^2$ and ignoring air resistance, what is the maximum height it reaches, in metres?', null, null, 5, 0, 'Vertical launch speed: $u_y = 20 \sin 30^\circ = 10\ \text{m/s}$.
+
+At the top $v_y = 0$, so $0 = u_y^2 - 2gH$:
+$$H = \frac{u_y^2}{2g} = \frac{10^2}{2 \times 10} = 5\ \text{m}.$$', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u02-m2', 'U02', 'Relative velocity', 'mcq', 'Rain falls vertically at $6\ \text{m/s}$. A man walks horizontally at $8\ \text{m/s}$. With what speed, and at what angle to the vertical, does the rain appear to hit him?', '[{"id":"A","text":"$10\\ \\text{m/s}$ at $\\tan^{-1}(3/4)$ to the vertical"},{"id":"B","text":"$14\\ \\text{m/s}$ vertically"},{"id":"C","text":"$10\\ \\text{m/s}$ at $\\tan^{-1}(4/3)$ to the vertical"},{"id":"D","text":"$2\\ \\text{m/s}$ at $\\tan^{-1}(4/3)$ to the vertical"}]'::jsonb, 'C', null, 0, 'Velocity of rain relative to the man: $\vec v_{rm} = \vec v_r - \vec v_m$.
+
+$\vec v_r = 6$ m/s downward; $-\vec v_m = 8$ m/s horizontally, opposite to his walk.
+
+Magnitude: $\sqrt{6^2 + 8^2} = 10\ \text{m/s}$. Angle with the vertical: $\tan\theta = 8/6 = 4/3$.
+
+- $\tan^{-1}(3/4)$ measures the angle from the horizontal.
+- $14$ and $2$ m/s add or subtract perpendicular speeds as if they were parallel.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u02-h1', 'U02', 'Motion in a straight line', 'mcq', 'A particle moves along the $x$-axis with velocity $v = 3t^2 - 12$ (in m/s, with $t$ in s). What **distance** does it travel between $t = 0$ and $t = 3\ \text{s}$?', '[{"id":"A","text":"$9\\ \\text{m}$"},{"id":"B","text":"$16\\ \\text{m}$"},{"id":"C","text":"$23\\ \\text{m}$"},{"id":"D","text":"$25\\ \\text{m}$"}]'::jsonb, 'C', null, 0, 'Position (taking $x(0) = 0$): $x = t^3 - 12t$.
+
+The velocity changes sign at $3t^2 = 12$, i.e. $t = 2\ \text{s}$, so split the motion there:
+- $x(0) = 0$, $x(2) = 8 - 24 = -16\ \text{m}$: distance $16\ \text{m}$.
+- $x(3) = 27 - 36 = -9\ \text{m}$: distance from $t=2$ to $3$ is $|-9 - (-16)| = 7\ \text{m}$.
+
+Total distance $= 16 + 7 = 23\ \text{m}$.
+
+- $9\ \text{m}$ is the magnitude of the displacement, not the distance.
+- $16\ \text{m}$ stops at the turning point.', 'hard', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u03-e1', 'U03', 'Newton''s laws', 'mcq', 'A $50\ \text{kg}$ person stands on a weighing scale in a lift that accelerates **upward** at $2\ \text{m/s}^2$. What does the scale read? ($g = 10\ \text{m/s}^2$)', '[{"id":"A","text":"$400\\ \\text{N}$"},{"id":"B","text":"$500\\ \\text{N}$"},{"id":"C","text":"$600\\ \\text{N}$"},{"id":"D","text":"$1000\\ \\text{N}$"}]'::jsonb, 'C', null, 0, 'The scale reads the normal force $N$. For the person, $N - mg = ma$:
+$$N = m(g + a) = 50 (10 + 2) = 600\ \text{N}.$$
+
+- $400\ \text{N}$ is $m(g - a)$, the reading for downward acceleration.
+- $500\ \text{N}$ is the reading at rest.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u03-m1', 'U03', 'Friction', 'mcq', 'A $5\ \text{kg}$ block rests on a horizontal floor with $\mu_s = 0.4$ and $\mu_k = 0.3$. A horizontal force of $15\ \text{N}$ is applied. What is the friction force on the block? ($g = 10\ \text{m/s}^2$)', '[{"id":"A","text":"$20\\ \\text{N}$"},{"id":"B","text":"$15\\ \\text{N}$"},{"id":"C","text":"$0\\ \\text{N}$"},{"id":"D","text":"$5\\ \\text{N}$"}]'::jsonb, 'B', null, 0, 'Maximum static friction: $f_{max} = \mu_s mg = 0.4 \times 50 = 20\ \text{N}$.
+
+The applied $15\ \text{N}$ is less than this, so the block stays at rest and static friction balances the push exactly: $f = 15\ \text{N}$.
+
+- $20\ \text{N}$ is the *limiting* value, reached only when the block is about to slip.
+- $5\ \text{N}$ is $f_{max} - F$, which has no physical meaning here.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u03-m2', 'U03', 'Newton''s laws', 'numerical', 'Masses of $3\ \text{kg}$ and $2\ \text{kg}$ hang from the two ends of a light string passing over a frictionless, massless pulley. What is the tension in the string, in newtons? ($g = 10\ \text{m/s}^2$)', null, null, 24, 0, 'Let $a$ be the acceleration (the $3\ \text{kg}$ mass moves down).
+
+- $3g - T = 3a$
+- $T - 2g = 2a$
+
+Adding: $g = 5a$, so $a = 2\ \text{m/s}^2$. Then $T = 2(g + a) = 2 \times 12 = 24\ \text{N}$.
+
+(Check with the formula $T = \dfrac{2m_1 m_2 g}{m_1 + m_2} = \dfrac{2 \cdot 3 \cdot 2 \cdot 10}{5} = 24\ \text{N}$.)', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u03-h1', 'U03', 'Dynamics of circular motion', 'mcq', 'A road on a curve of radius $50\ \text{m}$ is banked at $\theta = 37^\circ$ ($\tan\theta = 3/4$). The coefficient of friction between tyres and road is $0.5$. What is the maximum speed at which a car can take the curve without skidding? ($g = 10\ \text{m/s}^2$)', '[{"id":"A","text":"$5\\sqrt{15}\\ \\text{m/s}$"},{"id":"B","text":"$\\sqrt{1000/11}\\ \\text{m/s}$"},{"id":"C","text":"$25\\ \\text{m/s}$"},{"id":"D","text":"$10\\sqrt{10}\\ \\text{m/s}$"}]'::jsonb, 'D', null, 0, 'At maximum speed, friction acts down the slope. Resolving forces:
+$$v_{max}^2 = Rg\,\frac{\mu + \tan\theta}{1 - \mu\tan\theta} = 50 \times 10 \times \frac{0.5 + 0.75}{1 - 0.375} = 500 \times 2 = 1000.$$
+So $v_{max} = \sqrt{1000} = 10\sqrt{10} \approx 31.6\ \text{m/s}$.
+
+- $5\sqrt{15}$ m/s ($v^2 = Rg\tan\theta = 375$) ignores friction.
+- $\sqrt{1000/11}$ m/s puts friction up the slope, giving the *minimum* speed.
+- $25$ m/s drops the $(1 - \mu\tan\theta)$ denominator.', 'hard', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u04-e1', 'U04', 'Work-energy theorem', 'mcq', 'The speed of a $2\ \text{kg}$ body increases from $2\ \text{m/s}$ to $4\ \text{m/s}$. How much net work was done on it?', '[{"id":"A","text":"$12\\ \\text{J}$"},{"id":"B","text":"$4\\ \\text{J}$"},{"id":"C","text":"$16\\ \\text{J}$"},{"id":"D","text":"$24\\ \\text{J}$"}]'::jsonb, 'A', null, 0, 'By the work-energy theorem,
+$$W = \Delta K = \tfrac12 m (v^2 - u^2) = \tfrac12 (2)(16 - 4) = 12\ \text{J}.$$
+
+- $4\ \text{J}$ uses $\tfrac12 m (v - u)^2$.
+- $16\ \text{J}$ is the final kinetic energy only.
+- $24\ \text{J}$ forgets the $\tfrac12$.', 'easy', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u04-m1', 'U04', 'Conservation of mechanical energy', 'numerical', 'A $1\ \text{kg}$ block is released from rest at a height of $2.5\ \text{m}$ on a frictionless curved track. At the bottom it moves along a frictionless horizontal floor and compresses a spring of spring constant $200\ \text{N/m}$. What is the maximum compression of the spring, in **cm**? ($g = 10\ \text{m/s}^2$)', null, null, 50, 0, 'No friction, so mechanical energy is conserved. All the potential energy ends up in the spring at maximum compression:
+$$mgh = \tfrac12 k x^2 \;\Rightarrow\; 1 \times 10 \times 2.5 = \tfrac12 (200) x^2 \;\Rightarrow\; x^2 = 0.25.$$
+So $x = 0.5\ \text{m} = 50\ \text{cm}$.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u04-m2', 'U04', 'Power', 'mcq', 'A pump lifts $600\ \text{kg}$ of water through a height of $10\ \text{m}$ every minute. What is its minimum power output? ($g = 10\ \text{m/s}^2$)', '[{"id":"A","text":"$6\\ \\text{kW}$"},{"id":"B","text":"$100\\ \\text{W}$"},{"id":"C","text":"$10\\ \\text{kW}$"},{"id":"D","text":"$1\\ \\text{kW}$"}]'::jsonb, 'D', null, 0, 'Work per minute: $mgh = 600 \times 10 \times 10 = 6 \times 10^4\ \text{J}$.
+
+Power $= \dfrac{6 \times 10^4\ \text{J}}{60\ \text{s}} = 1000\ \text{W} = 1\ \text{kW}$.
+
+- $6\ \text{kW}$ divides by $10$ instead of $60$ seconds.
+- $100\ \text{W}$ leaves out $g$.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u04-h1', 'U04', 'Collisions', 'mcq', 'A ball of mass $m$ moving with speed $v$ collides head-on and **elastically** with a stationary ball of mass $2m$. What fraction of the first ball''s kinetic energy is transferred to the second ball?', '[{"id":"A","text":"$\\dfrac19$"},{"id":"B","text":"$\\dfrac89$"},{"id":"C","text":"$\\dfrac23$"},{"id":"D","text":"$\\dfrac49$"}]'::jsonb, 'B', null, 0, 'For a 1D elastic collision with the target at rest:
+$$v_1 = \frac{m - 2m}{3m} v = -\frac{v}{3}, \qquad v_2 = \frac{2m}{3m} v = \frac{2v}{3}.$$
+KE of the second ball: $\tfrac12 (2m)\left(\tfrac{2v}{3}\right)^2 = \tfrac{8}{9}\cdot\tfrac12 m v^2$.
+
+So $8/9$ of the energy is transferred (and $1/9$ stays with the first ball, which bounces back).
+
+- $1/9$ is the fraction *kept* by the first ball.
+- $2/3$ is the speed ratio $v_2/v$, not the energy ratio.
+- $4/9$ forgets the factor $2m$ in the second ball''s KE.', 'hard', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u05-e1', 'U05', 'Moment of inertia', 'mcq', 'What is the moment of inertia of a thin uniform ring of mass $M$ and radius $R$ about one of its diameters?', '[{"id":"A","text":"$MR^2$"},{"id":"B","text":"$\\tfrac12 MR^2$"},{"id":"C","text":"$\\tfrac25 MR^2$"},{"id":"D","text":"$\\tfrac32 MR^2$"}]'::jsonb, 'B', null, 0, 'About the central axis perpendicular to its plane, $I_z = MR^2$.
+
+By the perpendicular axis theorem, $I_z = I_x + I_y$, and by symmetry $I_x = I_y$, so
+$$I_{\text{diameter}} = \tfrac12 MR^2.$$
+
+- $MR^2$ is about the perpendicular central axis.
+- $\tfrac25 MR^2$ is for a solid sphere.
+- $\tfrac32 MR^2$ is about a tangent in the plane of the ring.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u05-m1', 'U05', 'Rolling motion', 'numerical', 'A solid sphere starts from rest and rolls without slipping down an incline through a vertical height of $7\ \text{m}$. What is its speed at the bottom, in m/s? ($g = 10\ \text{m/s}^2$)', null, null, 10, 0, 'Rolling without slipping: $v = \omega R$, and for a solid sphere $I = \tfrac25 MR^2$.
+
+Energy conservation:
+$$Mgh = \tfrac12 Mv^2 + \tfrac12 \cdot \tfrac25 MR^2 \cdot \frac{v^2}{R^2} = \tfrac{7}{10} M v^2.$$
+So $v = \sqrt{\dfrac{10gh}{7}} = \sqrt{\dfrac{10 \times 10 \times 7}{7}} = 10\ \text{m/s}$.
+
+(Using $v = \sqrt{2gh} \approx 11.8$ m/s would ignore the rotational kinetic energy.)', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u05-m2', 'U05', 'Conservation of angular momentum', 'mcq', 'A skater spins at $3\ \text{rad/s}$ with moment of inertia $4\ \text{kg m}^2$. She pulls in her arms, reducing her moment of inertia to $2\ \text{kg m}^2$. Ignoring friction, what is her new angular speed?', '[{"id":"A","text":"$1.5\\ \\text{rad/s}$"},{"id":"B","text":"$3\\ \\text{rad/s}$"},{"id":"C","text":"$6\\ \\text{rad/s}$"},{"id":"D","text":"$12\\ \\text{rad/s}$"}]'::jsonb, 'C', null, 0, 'No external torque, so angular momentum is conserved:
+$$I_1\omega_1 = I_2\omega_2 \;\Rightarrow\; 4 \times 3 = 2\,\omega_2 \;\Rightarrow\; \omega_2 = 6\ \text{rad/s}.$$
+(Her kinetic energy increases: she does work pulling her arms in.)
+
+- $1.5$ rad/s inverts the ratio.
+- $12$ rad/s squares the ratio of the moments of inertia.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u05-h1', 'U05', 'Torque and angular momentum', 'mcq', 'A uniform rod of length $L$ is pivoted freely at one end and held horizontal. It is released from rest. What is the linear acceleration of its **free end** just after release?', '[{"id":"A","text":"$g$"},{"id":"B","text":"$\\dfrac{3g}{2}$"},{"id":"C","text":"$\\dfrac{3g}{4}$"},{"id":"D","text":"$\\dfrac{2g}{3}$"}]'::jsonb, 'B', null, 0, 'Torque of gravity about the pivot: $\tau = Mg \cdot \tfrac{L}{2}$.
+
+Moment of inertia about the end: $I = \tfrac13 ML^2$.
+
+Angular acceleration: $\alpha = \dfrac{\tau}{I} = \dfrac{MgL/2}{ML^2/3} = \dfrac{3g}{2L}$.
+
+Free end: $a = \alpha L = \dfrac{3g}{2}$. It falls faster than a freely falling body.
+
+- $g$ assumes free fall.
+- $3g/4$ is the acceleration of the centre ($\alpha L/2$).
+- $2g/3$ inverts the ratio of $I$.', 'hard', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u06-e1', 'U06', 'Escape velocity', 'mcq', 'A planet has $8$ times the mass of the Earth and twice its radius. If the escape velocity from the Earth is $11.2\ \text{km/s}$, what is it from this planet?', '[{"id":"A","text":"$11.2\\ \\text{km/s}$"},{"id":"B","text":"$44.8\\ \\text{km/s}$"},{"id":"C","text":"$22.4\\ \\text{km/s}$"},{"id":"D","text":"$5.6\\ \\text{km/s}$"}]'::jsonb, 'C', null, 0, '$v_e = \sqrt{\dfrac{2GM}{R}} \propto \sqrt{\dfrac{M}{R}}$.
+
+$\sqrt{\dfrac{8}{2}} = 2$, so $v_e = 2 \times 11.2 = 22.4\ \text{km/s}$.
+
+- $44.8$ km/s uses $M/R$ without the square root.
+- $5.6$ km/s inverts the ratio.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u06-m1', 'U06', 'Acceleration due to gravity', 'mcq', 'At what height above the Earth''s surface does the acceleration due to gravity fall to $g/4$? ($R$ = radius of the Earth)', '[{"id":"A","text":"$R$"},{"id":"B","text":"$2R$"},{"id":"C","text":"$3R/8$"},{"id":"D","text":"$\\sqrt2\\,R$"}]'::jsonb, 'A', null, 0, '$g_h = g\left(\dfrac{R}{R + h}\right)^2$. Setting $g_h = g/4$:
+$$\frac{R}{R+h} = \frac12 \;\Rightarrow\; R + h = 2R \;\Rightarrow\; h = R.$$
+
+- $2R$ is the distance from the *centre*, not the height.
+- $3R/8$ uses the approximation $g(1 - 2h/R)$, which only holds for $h \ll R$.
+- $\sqrt2\,R$ squares where it should take a square root.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u06-m2', 'U06', 'Kepler''s laws', 'numerical', 'Satellite A orbits a planet in a circle of radius $r$ with a period of $1$ day. Satellite B orbits the same planet in a circle of radius $4r$. What is B''s period, in days?', null, null, 8, 0, 'Kepler''s third law: $T^2 \propto r^3$, so $T \propto r^{3/2}$.
+$$T_B = 1 \times 4^{3/2} = 1 \times 8 = 8\ \text{days}.$$', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u06-h1', 'U06', 'Satellite motion', 'mcq', 'A satellite of mass $m$ is in a circular orbit of radius $2R$ around the Earth (mass $M$, radius $R$). How much energy must be supplied to move it to a circular orbit of radius $3R$?', '[{"id":"A","text":"$\\dfrac{GMm}{6R}$"},{"id":"B","text":"$\\dfrac{GMm}{24R}$"},{"id":"C","text":"$\\dfrac{GMm}{12R}$"},{"id":"D","text":"$\\dfrac{GMm}{3R}$"}]'::jsonb, 'C', null, 0, 'Total energy in a circular orbit of radius $r$: $E = -\dfrac{GMm}{2r}$.
+$$\Delta E = -\frac{GMm}{2(3R)} + \frac{GMm}{2(2R)} = GMm\left(\frac{1}{4R} - \frac{1}{6R}\right) = \frac{GMm}{12R}.$$
+
+- $\dfrac{GMm}{6R}$ uses only the change in potential energy and forgets that the satellite slows down (its kinetic energy falls).
+- $\dfrac{GMm}{3R}$ is the potential energy at $3R$, not a difference.', 'hard', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u07-e1', 'U07', 'Elasticity and Young''s modulus', 'mcq', 'A wire stretches by $\Delta L$ under a force $F$. A second wire of the same material has twice the length and twice the radius. By how much does it stretch under the same force?', '[{"id":"A","text":"$2\\,\\Delta L$"},{"id":"B","text":"$\\Delta L$"},{"id":"C","text":"$\\Delta L / 2$"},{"id":"D","text":"$\\Delta L / 4$"}]'::jsonb, 'C', null, 0, 'From $Y = \dfrac{F L}{A\,\Delta L}$: $\Delta L = \dfrac{F L}{\pi r^2 Y} \propto \dfrac{L}{r^2}$.
+
+Doubling $L$ doubles the extension; doubling $r$ divides it by 4. Net factor $= 2/4 = 1/2$.
+
+- $\Delta L$ assumes area $\propto r$ instead of $r^2$.
+- $\Delta L/4$ ignores the doubled length.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u07-m1', 'U07', 'Bernoulli''s principle', 'mcq', 'Water flows through a horizontal pipe whose cross-section narrows from $4\ \text{cm}^2$ to $2\ \text{cm}^2$. The speed in the wide part is $2\ \text{m/s}$. What is the pressure difference between the wide and narrow parts? (density of water $= 1000\ \text{kg/m}^3$)', '[{"id":"A","text":"$6000\\ \\text{Pa}$"},{"id":"B","text":"$12000\\ \\text{Pa}$"},{"id":"C","text":"$2000\\ \\text{Pa}$"},{"id":"D","text":"$3000\\ \\text{Pa}$"}]'::jsonb, 'A', null, 0, 'Continuity: $A_1 v_1 = A_2 v_2 \Rightarrow v_2 = \dfrac{4}{2} \times 2 = 4\ \text{m/s}$.
+
+Bernoulli (horizontal pipe):
+$$P_1 - P_2 = \tfrac12 \rho (v_2^2 - v_1^2) = \tfrac12 (1000)(16 - 4) = 6000\ \text{Pa}.$$
+
+- $12000$ Pa forgets the $\tfrac12$.
+- $2000$ Pa uses $\tfrac12\rho(v_2 - v_1)^2$.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u07-m2', 'U07', 'Calorimetry and latent heat', 'numerical', 'How much heat, in joules, is needed to turn $10\ \text{g}$ of ice at $0\,^\circ\text{C}$ into water at $20\,^\circ\text{C}$? (Latent heat of fusion $= 336\ \text{J/g}$; specific heat of water $= 4.2\ \text{J g}^{-1}\,{}^\circ\text{C}^{-1}$)', null, null, 4200, 0, 'Two stages:
+1. Melting at $0\,^\circ$C: $Q_1 = mL = 10 \times 336 = 3360\ \text{J}$.
+2. Warming the water from $0$ to $20\,^\circ$C: $Q_2 = mc\Delta T = 10 \times 4.2 \times 20 = 840\ \text{J}$.
+
+Total $= 3360 + 840 = 4200\ \text{J}$.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u07-h1', 'U07', 'Viscosity and terminal velocity', 'mcq', 'Eight identical small spherical raindrops each fall through air with terminal velocity $v$. They coalesce into a single drop. What is the terminal velocity of the big drop?', '[{"id":"A","text":"$2v$"},{"id":"B","text":"$4v$"},{"id":"C","text":"$8v$"},{"id":"D","text":"$16v$"}]'::jsonb, 'B', null, 0, 'Volume is conserved: $\tfrac43\pi R^3 = 8 \times \tfrac43\pi r^3 \Rightarrow R = 2r$.
+
+From Stokes'' law, terminal velocity $v_t = \dfrac{2r^2(\rho - \sigma)g}{9\eta} \propto r^2$.
+
+So $v_{\text{big}} = (2)^2 v = 4v$.
+
+- $2v$ assumes $v_t \propto r$.
+- $8v$ assumes $v_t \propto$ volume.', 'hard', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u08-e1', 'U08', 'First law of thermodynamics', 'mcq', 'A gas absorbs $500\ \text{J}$ of heat and does $200\ \text{J}$ of work on its surroundings. What is the change in its internal energy?', '[{"id":"A","text":"$+300\\ \\text{J}$"},{"id":"B","text":"$+700\\ \\text{J}$"},{"id":"C","text":"$-300\\ \\text{J}$"},{"id":"D","text":"$+200\\ \\text{J}$"}]'::jsonb, 'A', null, 0, 'First law: $\Delta U = Q - W$, with $Q$ = heat absorbed and $W$ = work done *by* the gas.
+$$\Delta U = 500 - 200 = +300\ \text{J}.$$
+
+- $+700$ J adds the work (a sign-convention error).
+- $-300$ J reverses both signs.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u08-m1', 'U08', 'Carnot engine and refrigerators', 'numerical', 'A Carnot engine works between a source at $527\,^\circ\text{C}$ and a sink at $127\,^\circ\text{C}$. What is its efficiency, in percent?', null, null, 50, 0, 'Convert to kelvin: $T_1 = 800\ \text{K}$, $T_2 = 400\ \text{K}$.
+$$\eta = 1 - \frac{T_2}{T_1} = 1 - \frac{400}{800} = 0.5 = 50\%.$$
+
+(Using Celsius, $1 - 127/527 \approx 76\%$, is a common unit error.)', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u08-m2', 'U08', 'Thermodynamic processes', 'mcq', 'A monatomic ideal gas at absolute temperature $T$ is compressed adiabatically to $1/8$ of its volume. What is its final temperature?', '[{"id":"A","text":"$8T$"},{"id":"B","text":"$2T$"},{"id":"C","text":"$16T$"},{"id":"D","text":"$4T$"}]'::jsonb, 'D', null, 0, 'Adiabatic: $TV^{\gamma - 1} = \text{constant}$, with $\gamma = 5/3$ for a monatomic gas.
+$$T_f = T\left(\frac{V}{V/8}\right)^{\gamma - 1} = T \cdot 8^{2/3} = 4T.$$
+
+- $8T$ assumes $T \propto 1/V$, ignoring the exponent $\gamma - 1$.
+- $2T$ uses $8^{1/3}$ ($\gamma = 4/3$).
+- $16T$ uses $8^{4/3}$.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u08-h1', 'U08', 'Work in thermodynamic processes', 'mcq', 'An ideal gas is taken round a cycle that is a rectangle on a $P$–$V$ diagram. Starting at $(V_0, P_0)$, it expands at constant pressure to $(3V_0, P_0)$, then its pressure rises at constant volume to $(3V_0, 2P_0)$, then it is compressed at constant pressure to $(V_0, 2P_0)$, and finally its pressure falls at constant volume back to $(V_0, P_0)$. What is the net work done **by** the gas in one cycle?', '[{"id":"A","text":"$+2P_0V_0$"},{"id":"B","text":"$-4P_0V_0$"},{"id":"C","text":"$0$"},{"id":"D","text":"$-2P_0V_0$"}]'::jsonb, 'D', null, 0, 'Only the constant-pressure steps do work.
+
+- Expansion at $P_0$: $W_1 = P_0(3V_0 - V_0) = +2P_0V_0$.
+- Compression at $2P_0$: $W_2 = 2P_0(V_0 - 3V_0) = -4P_0V_0$.
+
+Net: $W = 2P_0V_0 - 4P_0V_0 = -2P_0V_0$.
+
+The magnitude equals the enclosed area, $2V_0 \times P_0$. The sign is negative because the cycle runs anticlockwise on the $P$–$V$ diagram (it expands at low pressure and is compressed at high pressure), so net work is done *on* the gas.
+
+- $+2P_0V_0$ gets the area right but misses the sign.
+- $-4P_0V_0$ counts only the compression step.', 'hard', 'graphical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u09-e1', 'U09', 'RMS speed', 'mcq', 'The absolute temperature of an ideal gas is made four times larger. What happens to the rms speed of its molecules?', '[{"id":"A","text":"It doubles"},{"id":"B","text":"It becomes four times"},{"id":"C","text":"It becomes sixteen times"},{"id":"D","text":"It halves"}]'::jsonb, 'A', null, 0, '$v_{rms} = \sqrt{\dfrac{3RT}{M}} \propto \sqrt{T}$. Multiplying $T$ by 4 multiplies $v_{rms}$ by $\sqrt4 = 2$.
+
+"Four times" would be true of the average kinetic energy, which is $\propto T$.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u09-m1', 'U09', 'Degrees of freedom and equipartition', 'mcq', 'What is the ratio $\gamma = C_p/C_v$ for a diatomic ideal gas at room temperature, where vibrational modes are not excited?', '[{"id":"A","text":"$\\dfrac53$"},{"id":"B","text":"$\\dfrac75$"},{"id":"C","text":"$\\dfrac97$"},{"id":"D","text":"$\\dfrac43$"}]'::jsonb, 'B', null, 0, 'A rigid diatomic molecule has $f = 5$ degrees of freedom (3 translational + 2 rotational).
+
+$C_v = \tfrac{f}{2}R = \tfrac52 R$, $C_p = C_v + R = \tfrac72 R$, so $\gamma = \tfrac75$.
+
+- $5/3$ is for a monatomic gas ($f = 3$).
+- $9/7$ is for a diatomic gas with vibration excited ($f = 7$).', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u09-m2', 'U09', 'Ideal gas equation', 'numerical', 'A gas in a sealed rigid container is at $27\,^\circ\text{C}$ and $2\ \text{atm}$. It is heated to $327\,^\circ\text{C}$. What is its new pressure, in atm?', null, null, 4, 0, 'Constant volume: $\dfrac{P}{T} = \text{constant}$ (temperatures in kelvin).
+$$P_2 = P_1\frac{T_2}{T_1} = 2 \times \frac{600}{300} = 4\ \text{atm}.$$
+
+(Using Celsius would give $2 \times 327/27 \approx 24$ atm, which is wrong.)', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u09-h1', 'U09', 'Specific heats of gases', 'mcq', 'One mole of a monatomic ideal gas is mixed with one mole of a rigid diatomic ideal gas. What is $\gamma = C_p/C_v$ for the mixture?', '[{"id":"A","text":"$1.54$"},{"id":"B","text":"$1.40$"},{"id":"C","text":"$1.67$"},{"id":"D","text":"$1.50$"}]'::jsonb, 'D', null, 0, 'Heat capacities add mole by mole:
+$$C_v = \frac{1 \cdot \tfrac32 R + 1 \cdot \tfrac52 R}{2} = 2R, \qquad C_p = C_v + R = 3R.$$
+So $\gamma = \dfrac{3R}{2R} = 1.5$.
+
+- $1.54$ averages the two $\gamma$ values ($\tfrac{1.67 + 1.40}{2}$), which is not valid: you must average the heat capacities.
+- $1.40$ and $1.67$ are the $\gamma$ values of the separate gases.', 'hard', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u10-e1', 'U10', 'Spring and pendulum systems', 'mcq', 'The length of a simple pendulum is made four times larger. What happens to its period?', '[{"id":"A","text":"It becomes four times"},{"id":"B","text":"It doubles"},{"id":"C","text":"It halves"},{"id":"D","text":"It stays the same"}]'::jsonb, 'B', null, 0, '$T = 2\pi\sqrt{\dfrac{L}{g}} \propto \sqrt{L}$, so multiplying $L$ by 4 multiplies $T$ by $2$.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u10-m1', 'U10', 'Energy in SHM', 'mcq', 'A particle performs simple harmonic motion with amplitude $A$. At what displacement from the mean position are its kinetic and potential energies equal?', '[{"id":"A","text":"$A/2$"},{"id":"B","text":"$A/4$"},{"id":"C","text":"$A/\\sqrt2$"},{"id":"D","text":"$\\sqrt3A/2$"}]'::jsonb, 'C', null, 0, 'Potential energy $U = \tfrac12 kx^2$; total energy $E = \tfrac12 kA^2$; kinetic energy $K = E - U$.
+
+$K = U \Rightarrow U = E/2 \Rightarrow \tfrac12 kx^2 = \tfrac14 kA^2 \Rightarrow x = A/\sqrt2$.
+
+- $A/2$ assumes energy is linear in $x$.
+- At $\sqrt3A/2$, $U = \tfrac34 E$, three times the kinetic energy.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u10-m2', 'U10', 'Strings and organ pipes', 'numerical', 'A pipe $50\ \text{cm}$ long is closed at one end. What is its fundamental frequency, in Hz? (Speed of sound $= 340\ \text{m/s}$; ignore end correction.)', null, null, 170, 0, 'In a pipe closed at one end, the fundamental has a node at the closed end and an antinode at the open end, so $L = \lambda/4$:
+$$f = \frac{v}{4L} = \frac{340}{4 \times 0.5} = 170\ \text{Hz}.$$
+
+(An open pipe of the same length would give $v/2L = 340$ Hz.)', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u10-h1', 'U10', 'Beats', 'mcq', 'Tuning fork A produces $4$ beats per second with a tuning fork of frequency $256\ \text{Hz}$. When fork A is loaded with a little wax, the beat frequency becomes $6$ per second. What was the original frequency of A?', '[{"id":"A","text":"$260\\ \\text{Hz}$"},{"id":"B","text":"$252\\ \\text{Hz}$"},{"id":"C","text":"$250\\ \\text{Hz}$"},{"id":"D","text":"$262\\ \\text{Hz}$"}]'::jsonb, 'B', null, 0, 'Before loading, $f_A = 256 \pm 4$, i.e. $260$ or $252$ Hz.
+
+Wax *lowers* A''s frequency.
+- If $f_A = 260$, lowering it moves it towards 256, so the beats would *decrease*.
+- If $f_A = 252$, lowering it moves it away from 256, so the beats *increase*, as observed.
+
+So $f_A = 252\ \text{Hz}$.
+
+- $260$ Hz forgets that loading lowers the frequency.
+- $250$ and $262$ Hz use the new beat frequency as if it were the original.', 'hard', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u11-e1', 'U11', 'Coulomb''s law', 'mcq', 'Two point charges repel each other with a force $F$. If the distance between them is halved, what is the new force?', '[{"id":"A","text":"$F/2$"},{"id":"B","text":"$2F$"},{"id":"C","text":"$F/4$"},{"id":"D","text":"$4F$"}]'::jsonb, 'D', null, 0, '$F \propto \dfrac{1}{r^2}$. Halving $r$ multiplies the force by $2^2 = 4$, giving $4F$.
+
+- $2F$ assumes $F \propto 1/r$.
+- $F/4$ inverts the dependence.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u11-m1', 'U11', 'Capacitors', 'numerical', 'Capacitors of $2\ \mu\text{F}$, $3\ \mu\text{F}$ and $6\ \mu\text{F}$ are connected in series across a $12\ \text{V}$ battery. What is the charge on each capacitor, in $\mu\text{C}$?', null, null, 12, 0, 'Series combination:
+$$\frac{1}{C} = \frac12 + \frac13 + \frac16 = 1 \;\Rightarrow\; C = 1\ \mu\text{F}.$$
+In series every capacitor carries the same charge: $Q = CV = 1\ \mu\text{F} \times 12\ \text{V} = 12\ \mu\text{C}$.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u11-m2', 'U11', 'Gauss''s law', 'mcq', 'A point charge $q$ sits at the centre of a cube. What is the electric flux through **one** face of the cube?', '[{"id":"A","text":"$\\dfrac{q}{\\varepsilon_0}$"},{"id":"B","text":"$\\dfrac{q}{6\\varepsilon_0}$"},{"id":"C","text":"$\\dfrac{q}{8\\varepsilon_0}$"},{"id":"D","text":"$\\dfrac{6q}{\\varepsilon_0}$"}]'::jsonb, 'B', null, 0, 'By Gauss''s law the total flux through the closed cube is $q/\varepsilon_0$. By symmetry the six faces share it equally:
+$$\Phi_{\text{face}} = \frac{q}{6\varepsilon_0}.$$
+
+- $q/\varepsilon_0$ is the flux through the whole cube.
+- $q/(8\varepsilon_0)$ belongs to a charge at a *corner* (eighth of a cube); even then it is $q/(24\varepsilon_0)$ per far face.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u11-h1', 'U11', 'Dielectrics and energy stored', 'mcq', 'A parallel-plate capacitor of capacitance $C$ is charged to potential $V$ by a battery, and the battery is then disconnected. A dielectric slab of constant $K = 4$ that completely fills the gap is now inserted. What work is done by the external agent inserting the slab?', '[{"id":"A","text":"$-\\dfrac{3CV^2}{8}$"},{"id":"B","text":"$+\\dfrac{3CV^2}{8}$"},{"id":"C","text":"$-\\dfrac{CV^2}{8}$"},{"id":"D","text":"$+\\dfrac{3CV^2}{2}$"}]'::jsonb, 'A', null, 0, 'With the battery disconnected, the charge $Q = CV$ stays fixed and the capacitance becomes $KC = 4C$.
+$$U_i = \frac{Q^2}{2C} = \tfrac12 CV^2, \qquad U_f = \frac{Q^2}{2(4C)} = \tfrac18 CV^2.$$
+Work by the agent $= \Delta U = \tfrac18 CV^2 - \tfrac12 CV^2 = -\tfrac38 CV^2$.
+
+The field pulls the slab in, so the agent must hold it back: its work is negative.
+
+- $+3CV^2/8$ has the right size but the wrong sign.
+- $-CV^2/8$ is the final energy, not the change.
+- $+3CV^2/2$ assumes the battery stays connected (fixed $V$), and then also gets the sign wrong.', 'hard', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u12-e1', 'U12', 'Series and parallel resistors', 'mcq', 'What is the equivalent resistance of three $6\ \Omega$ resistors connected in parallel?', '[{"id":"A","text":"$18\\ \\Omega$"},{"id":"B","text":"$2\\ \\Omega$"},{"id":"C","text":"$3\\ \\Omega$"},{"id":"D","text":"$6\\ \\Omega$"}]'::jsonb, 'B', null, 0, '$\dfrac{1}{R} = \dfrac16 + \dfrac16 + \dfrac16 = \dfrac12$, so $R = 2\ \Omega$.
+
+- $18\ \Omega$ is the series value.
+- $3\ \Omega$ is two resistors in parallel.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u12-m1', 'U12', 'EMF and internal resistance', 'numerical', 'A cell of emf $12\ \text{V}$ and internal resistance $1\ \Omega$ is connected to an external resistor of $5\ \Omega$. What is the potential difference across the cell''s terminals, in volts?', null, null, 10, 0, 'Current: $I = \dfrac{E}{R + r} = \dfrac{12}{5 + 1} = 2\ \text{A}$.
+
+Terminal voltage: $V = E - Ir = 12 - 2 \times 1 = 10\ \text{V}$ (equivalently $IR = 2 \times 5 = 10$ V).', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u12-m2', 'U12', 'Wheatstone bridge and metre bridge', 'mcq', 'In a metre bridge experiment, an unknown resistance $X$ is in the left gap and $30\ \Omega$ is in the right gap. The balance point is $40\ \text{cm}$ from the left end. What is $X$?', '[{"id":"A","text":"$45\\ \\Omega$"},{"id":"B","text":"$12\\ \\Omega$"},{"id":"C","text":"$20\\ \\Omega$"},{"id":"D","text":"$30\\ \\Omega$"}]'::jsonb, 'C', null, 0, 'At balance, $\dfrac{X}{30} = \dfrac{l}{100 - l} = \dfrac{40}{60}$, so $X = 20\ \Omega$.
+
+- $45\ \Omega$ inverts the ratio.
+- $12\ \Omega$ uses $\dfrac{40}{100}$ instead of $\dfrac{40}{60}$.', 'medium', 'experimental', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u12-h1', 'U12', 'Kirchhoff''s laws', 'mcq', 'Two cells are connected in parallel, positive terminal to positive terminal: cell 1 has emf $10\ \text{V}$ and internal resistance $1\ \Omega$; cell 2 has emf $4\ \text{V}$ and internal resistance $2\ \Omega$. The combination drives a $4\ \Omega$ resistor. What current flows through the $4\ \Omega$ resistor?', '[{"id":"A","text":"$2\\ \\text{A}$"},{"id":"B","text":"$\\dfrac{12}{7}\\ \\text{A}$"},{"id":"C","text":"$\\dfrac{6}{7}\\ \\text{A}$"},{"id":"D","text":"$1\\ \\text{A}$"}]'::jsonb, 'B', null, 0, 'Let $V$ be the common terminal voltage. Kirchhoff''s junction rule at the positive node (currents leaving the cells = current into the load):
+$$\frac{10 - V}{1} + \frac{4 - V}{2} = \frac{V}{4}.$$
+Multiply by 4: $40 - 4V + 8 - 2V = V \Rightarrow 48 = 7V \Rightarrow V = \dfrac{48}{7}\ \text{V}$.
+
+Current in the load: $I = \dfrac{V}{4} = \dfrac{12}{7} \approx 1.71\ \text{A}$.
+
+(Cell 2 is being charged: $\frac{4 - 48/7}{2} < 0$.)
+
+- $2$ A adds the emfs as if the cells were in series: $\frac{14}{1 + 2 + 4}$.
+- $6/7$ A subtracts the emfs, again treating them as in series.', 'hard', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u13-e1', 'U13', 'Force on moving charges', 'mcq', 'A proton moves with velocity $\vec v$ **parallel** to a uniform magnetic field $\vec B$. What magnetic force acts on it?', '[{"id":"A","text":"$evB$, perpendicular to $\\vec v$"},{"id":"B","text":"Zero"},{"id":"C","text":"$evB$, along $\\vec v$"},{"id":"D","text":"$evB/2$"}]'::jsonb, 'B', null, 0, '$\vec F = q\,\vec v \times \vec B$, with magnitude $qvB\sin\theta$. For $\vec v \parallel \vec B$, $\theta = 0$, so $F = 0$ and the proton continues in a straight line.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u13-m1', 'U13', 'Biot-Savart law', 'mcq', 'A wire carrying current $I$ has a semicircular section of radius $R$. The two straight sections are long and lie along a line through the centre of the semicircle. What is the magnetic field at the centre?', '[{"id":"A","text":"$\\dfrac{\\mu_0 I}{2R}$"},{"id":"B","text":"$\\dfrac{\\mu_0 I}{4\\pi R}$"},{"id":"C","text":"$\\dfrac{\\mu_0 I}{\\pi R}$"},{"id":"D","text":"$\\dfrac{\\mu_0 I}{4R}$"}]'::jsonb, 'D', null, 0, 'The straight sections point along lines through the centre, so $d\vec l \times \hat r = 0$ for them and they contribute nothing.
+
+A full circular loop gives $\dfrac{\mu_0 I}{2R}$ at its centre; a semicircle gives half of that:
+$$B = \frac{\mu_0 I}{4R}.$$
+
+- $\mu_0 I/2R$ is the full loop.
+- $\mu_0 I/(4\pi R)$ loses the factor $\pi$ from the arc length $\pi R$.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u13-m2', 'U13', 'Moving coil galvanometer', 'numerical', 'A galvanometer of resistance $50\ \Omega$ gives full-scale deflection at $1\ \text{mA}$. What resistance, in ohms, must be connected in series to convert it into a voltmeter of range $0$–$10\ \text{V}$?', null, null, 9950, 0, 'At full scale, $I_g (G + R) = V$:
+$$R = \frac{V}{I_g} - G = \frac{10}{10^{-3}} - 50 = 10000 - 50 = 9950\ \Omega.$$', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u13-h1', 'U13', 'Force on moving charges', 'mcq', 'A particle of charge $q$ and mass $m$ enters a region of uniform magnetic field $B$ (field perpendicular to the page) moving perpendicular to both the field and the region''s straight boundary. The region has width $d = \dfrac{mv}{2qB}$. Through what angle is the particle deflected by the time it leaves the region?', '[{"id":"A","text":"$60^\\circ$"},{"id":"B","text":"$90^\\circ$"},{"id":"C","text":"$30^\\circ$"},{"id":"D","text":"$45^\\circ$"}]'::jsonb, 'C', null, 0, 'Inside the field the particle moves on a circle of radius $r = \dfrac{mv}{qB} = 2d$.
+
+Entering perpendicular to the boundary, the centre of the circle lies on the boundary. When the particle has moved a distance $d$ across the region, the angle $\theta$ it has turned through satisfies
+$$\sin\theta = \frac{d}{r} = \frac12 \;\Rightarrow\; \theta = 30^\circ.$$
+
+- $60^\circ$ uses $\cos\theta = d/r$.
+- $90^\circ$ would need $d \geq r$, i.e. the particle turning back inside the region.', 'hard', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u14-e1', 'U14', 'Faraday''s and Lenz''s laws', 'mcq', 'The magnetic flux through a coil is $\Phi = 5t^2 - 2t$ (in Wb, with $t$ in s). What is the magnitude of the induced emf at $t = 1\ \text{s}$?', '[{"id":"A","text":"$3\\ \\text{V}$"},{"id":"B","text":"$8\\ \\text{V}$"},{"id":"C","text":"$10\\ \\text{V}$"},{"id":"D","text":"$5\\ \\text{V}$"}]'::jsonb, 'B', null, 0, '$|\varepsilon| = \left|\dfrac{d\Phi}{dt}\right| = |10t - 2|$. At $t = 1\ \text{s}$: $|\varepsilon| = 8\ \text{V}$.
+
+- $3$ V is the flux at $t = 1$ s, not its rate of change.
+- $10$ V drops the $-2t$ term.', 'easy', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u14-m1', 'U14', 'LCR resonance and power factor', 'numerical', 'A series LCR circuit has $L = 0.1\ \text{H}$, $C = 10\ \mu\text{F}$ and $R = 20\ \Omega$. What is its resonant **angular** frequency, in rad/s?', null, null, 1000, 0, 'Resonance occurs when $X_L = X_C$, i.e. $\omega_0 = \dfrac{1}{\sqrt{LC}}$:
+$$\omega_0 = \frac{1}{\sqrt{0.1 \times 10 \times 10^{-6}}} = \frac{1}{\sqrt{10^{-6}}} = 1000\ \text{rad/s}.$$
+The resistance does not affect the resonant frequency. (The frequency in hertz would be $1000/2\pi \approx 159$ Hz.)', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u14-m2', 'U14', 'Motional EMF', 'mcq', 'A $0.5\ \text{m}$ long conducting rod moves at $4\ \text{m/s}$ perpendicular to its length and to a uniform magnetic field of $0.2\ \text{T}$. What emf is induced across its ends?', '[{"id":"A","text":"$0.4\\ \\text{V}$"},{"id":"B","text":"$1.6\\ \\text{V}$"},{"id":"C","text":"$0.1\\ \\text{V}$"},{"id":"D","text":"$10\\ \\text{V}$"}]'::jsonb, 'A', null, 0, '$\varepsilon = Blv = 0.2 \times 0.5 \times 4 = 0.4\ \text{V}$.
+
+- $1.6$ V divides by $l$ instead of multiplying ($Bv/l$).
+- $0.1$ V forgets the speed ($Bl$).
+- $10$ V divides by $B$ ($lv/B$).', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u14-h1', 'U14', 'AC circuits and reactance', 'mcq', 'A $30\ \Omega$ resistor and a capacitor of reactance $40\ \Omega$ are connected in series to a $200\ \text{V}$ (rms) AC supply. What is the average power drawn?', '[{"id":"A","text":"$800\\ \\text{W}$"},{"id":"B","text":"$640\\ \\text{W}$"},{"id":"C","text":"$480\\ \\text{W}$"},{"id":"D","text":"$0\\ \\text{W}$"}]'::jsonb, 'C', null, 0, 'Impedance: $Z = \sqrt{R^2 + X_C^2} = \sqrt{30^2 + 40^2} = 50\ \Omega$.
+
+rms current: $I = 200/50 = 4\ \text{A}$.
+
+Only the resistor dissipates power: $P = I^2R = 16 \times 30 = 480\ \text{W}$. Equivalently, $P = VI\cos\phi = 200 \times 4 \times 0.6$.
+
+- $800$ W is $V_{rms}I_{rms}$, ignoring the power factor.
+- $640$ W uses $\cos\phi = 0.8$ ($X_C/Z$ instead of $R/Z$).
+- $0$ W is only true for a pure capacitor.', 'hard', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u15-e1', 'U15', 'Electromagnetic spectrum', 'mcq', 'Which list puts these radiations in order of **increasing** wavelength?', '[{"id":"A","text":"Gamma rays, X-rays, ultraviolet, microwaves"},{"id":"B","text":"Microwaves, ultraviolet, X-rays, gamma rays"},{"id":"C","text":"X-rays, gamma rays, ultraviolet, microwaves"},{"id":"D","text":"Ultraviolet, gamma rays, X-rays, microwaves"}]'::jsonb, 'A', null, 0, 'Wavelength increases from gamma rays ($< 10^{-11}$ m) through X-rays, ultraviolet and visible light to infrared, microwaves and radio waves. So the order is gamma, X-rays, ultraviolet, microwaves.
+
+The second list is the order of *decreasing* wavelength (increasing frequency).', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u15-m1', 'U15', 'Properties of EM waves', 'mcq', 'In a plane electromagnetic wave in vacuum, the electric field amplitude is $30\ \text{V/m}$. What is the magnetic field amplitude?', '[{"id":"A","text":"$9 \\times 10^9\\ \\text{T}$"},{"id":"B","text":"$1 \\times 10^{-7}\\ \\text{T}$"},{"id":"C","text":"$1 \\times 10^{-8}\\ \\text{T}$"},{"id":"D","text":"$3 \\times 10^{-7}\\ \\text{T}$"}]'::jsonb, 'B', null, 0, 'In vacuum $E_0 = cB_0$:
+$$B_0 = \frac{E_0}{c} = \frac{30}{3 \times 10^8} = 1 \times 10^{-7}\ \text{T}.$$
+
+- $9 \times 10^9$ T multiplies by $c$ instead of dividing.
+- $1 \times 10^{-8}$ T slips a power of ten.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u15-m2', 'U15', 'Displacement current', 'mcq', 'A $2\ \mu\text{F}$ parallel-plate capacitor is being charged so that the potential difference across it rises at $1000\ \text{V/s}$. What is the displacement current between its plates?', '[{"id":"A","text":"$0.5\\ \\text{mA}$"},{"id":"B","text":"$2\\ \\text{A}$"},{"id":"C","text":"$2\\ \\text{mA}$"},{"id":"D","text":"$20\\ \\text{mA}$"}]'::jsonb, 'C', null, 0, 'The displacement current equals the conduction current in the leads:
+$$I_d = \varepsilon_0 \frac{d\Phi_E}{dt} = C\frac{dV}{dt} = 2 \times 10^{-6} \times 1000 = 2 \times 10^{-3}\ \text{A} = 2\ \text{mA}.$$
+
+- $0.5$ mA divides by $C$.
+- $2$ A treats $C$ as $2$ mF.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u15-h1', 'U15', 'Energy and intensity of EM waves', 'mcq', 'A $30\ \text{mW}$ laser beam falls normally on a perfectly reflecting mirror. What force does the beam exert on the mirror? ($c = 3 \times 10^8\ \text{m/s}$)', '[{"id":"A","text":"$1 \\times 10^{-10}\\ \\text{N}$"},{"id":"B","text":"$9 \\times 10^{6}\\ \\text{N}$"},{"id":"C","text":"$2 \\times 10^{-7}\\ \\text{N}$"},{"id":"D","text":"$2 \\times 10^{-10}\\ \\text{N}$"}]'::jsonb, 'D', null, 0, 'The beam carries momentum at the rate $P/c$. On perfect reflection the momentum reverses, so the rate of change of momentum doubles:
+$$F = \frac{2P}{c} = \frac{2 \times 0.03}{3 \times 10^8} = 2 \times 10^{-10}\ \text{N}.$$
+
+- $1 \times 10^{-10}$ N is for a perfectly *absorbing* surface.
+- $9 \times 10^6$ N multiplies by $c$.
+- $2 \times 10^{-7}$ N forgets to convert mW to W.', 'hard', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u16-e1', 'U16', 'Reflection and mirrors', 'mcq', 'An object is placed $30\ \text{cm}$ in front of a concave mirror of focal length $10\ \text{cm}$. Where is the image formed?', '[{"id":"A","text":"$15\\ \\text{cm}$ in front of the mirror (real)"},{"id":"B","text":"$15\\ \\text{cm}$ behind the mirror (virtual)"},{"id":"C","text":"$7.5\\ \\text{cm}$ in front of the mirror (real)"},{"id":"D","text":"$20\\ \\text{cm}$ in front of the mirror (real)"}]'::jsonb, 'A', null, 0, 'Mirror formula with the sign convention (distances in front of the mirror negative): $u = -30$, $f = -10$.
+$$\frac1v = \frac1f - \frac1u = -\frac{1}{10} + \frac{1}{30} = -\frac{2}{30} \;\Rightarrow\; v = -15\ \text{cm}.$$
+A negative $v$ means the image is in front of the mirror, so it is real (and inverted, magnification $-\tfrac12$).
+
+- "Behind the mirror" is a sign error.
+- $7.5$ cm adds $\frac1f + \frac1u$ with both taken positive.', 'easy', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u16-m1', 'U16', 'Young''s double slit experiment', 'numerical', 'In Young''s double-slit experiment the slits are $0.5\ \text{mm}$ apart and the screen is $1\ \text{m}$ away. Light of wavelength $600\ \text{nm}$ is used. What is the fringe width, in **mm**?', null, null, 1.2, 0.001, 'Fringe width:
+$$\beta = \frac{\lambda D}{d} = \frac{600 \times 10^{-9} \times 1}{0.5 \times 10^{-3}} = 1.2 \times 10^{-3}\ \text{m} = 1.2\ \text{mm}.$$', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u16-m2', 'U16', 'Refraction and total internal reflection', 'mcq', 'What is the critical angle for light travelling from glass of refractive index $\sqrt2$ into air?', '[{"id":"A","text":"$30^\\circ$"},{"id":"B","text":"$60^\\circ$"},{"id":"C","text":"$45^\\circ$"},{"id":"D","text":"$90^\\circ$"}]'::jsonb, 'C', null, 0, 'At the critical angle the refracted ray grazes the surface: $\sin C = \dfrac{1}{\mu} = \dfrac{1}{\sqrt2}$, so $C = 45^\circ$.
+
+- $30^\circ$ uses $\sin C = 1/2$ (refractive index 2).
+- $60^\circ$ confuses $\sin$ with $\cos$.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u16-h1', 'U16', 'Lenses and lens maker''s formula', 'mcq', 'A thin biconvex glass lens ($\mu_g = 1.5$) has focal length $20\ \text{cm}$ in air. What is its focal length when it is immersed in a liquid of refractive index $1.25$?', '[{"id":"A","text":"$40\\ \\text{cm}$"},{"id":"B","text":"$50\\ \\text{cm}$"},{"id":"C","text":"$100\\ \\text{cm}$"},{"id":"D","text":"$-50\\ \\text{cm}$"}]'::jsonb, 'B', null, 0, 'Lens maker''s formula: $\dfrac1f = \left(\dfrac{\mu_g}{\mu_m} - 1\right)\left(\dfrac{1}{R_1} - \dfrac{1}{R_2}\right)$. The curvature factor is the same in both media, so
+$$\frac{f_{\text{liquid}}}{f_{\text{air}}} = \frac{\mu_g - 1}{\mu_g/\mu_l - 1} = \frac{0.5}{1.2 - 1} = 2.5.$$
+$f_{\text{liquid}} = 2.5 \times 20 = 50\ \text{cm}$ (still converging, since $\mu_g > \mu_l$).
+
+- $40$ cm uses the ratio of $(\mu - 1)$ values as $0.5/0.25$.
+- $-50$ cm wrongly assumes the lens becomes diverging, which happens only when $\mu_l > \mu_g$.', 'hard', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u17-e1', 'U17', 'Photon momentum and energy', 'mcq', 'What is the energy of a photon of wavelength $620\ \text{nm}$? (Take $hc = 1240\ \text{eV nm}$.)', '[{"id":"A","text":"$0.5\\ \\text{eV}$"},{"id":"B","text":"$1\\ \\text{eV}$"},{"id":"C","text":"$2\\ \\text{eV}$"},{"id":"D","text":"$4\\ \\text{eV}$"}]'::jsonb, 'C', null, 0, '$E = \dfrac{hc}{\lambda} = \dfrac{1240\ \text{eV nm}}{620\ \text{nm}} = 2\ \text{eV}$.
+
+$0.5$ eV inverts the ratio.', 'easy', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u17-m1', 'U17', 'Einstein''s photoelectric equation', 'numerical', 'Light of wavelength $248\ \text{nm}$ falls on a metal with work function $2\ \text{eV}$. What is the stopping potential, in volts? (Take $hc = 1240\ \text{eV nm}$.)', null, null, 3, 0, 'Photon energy: $E = \dfrac{1240}{248} = 5\ \text{eV}$.
+
+Maximum kinetic energy: $K_{max} = E - \phi = 5 - 2 = 3\ \text{eV}$.
+
+Stopping potential: $eV_0 = K_{max}$, so $V_0 = 3\ \text{V}$.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u17-m2', 'U17', 'de Broglie wavelength', 'mcq', 'An electron at rest is accelerated through a potential difference of $100\ \text{V}$. What is its de Broglie wavelength, approximately?', '[{"id":"A","text":"$12.3\\ \\text{nm}$"},{"id":"B","text":"$1.23\\ \\text{nm}$"},{"id":"C","text":"$0.123\\ \\text{nm}$"},{"id":"D","text":"$0.0123\\ \\text{nm}$"}]'::jsonb, 'C', null, 0, '$\lambda = \dfrac{h}{\sqrt{2meV}}$. For an electron this gives $\lambda \approx \dfrac{1.227}{\sqrt V}\ \text{nm}$.
+$$\lambda = \frac{1.227}{\sqrt{100}}\ \text{nm} \approx 0.123\ \text{nm} = 1.23\ \text{\AA}.$$
+
+- The other options slip powers of ten. A common cause: $0.123\ \text{nm} = 1.23\ \text{\AA}$, and the units get mixed up.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u17-h1', 'U17', 'Photoelectric effect', 'mcq', 'Light of frequency $2\nu_0$, where $\nu_0$ is the threshold frequency of a metal, ejects photoelectrons with maximum kinetic energy $K$. If the frequency is raised to $4\nu_0$, what is the new maximum kinetic energy?', '[{"id":"A","text":"$2K$"},{"id":"B","text":"$4K$"},{"id":"C","text":"$3K$"},{"id":"D","text":"$K$"}]'::jsonb, 'C', null, 0, '$K_{max} = h\nu - h\nu_0$.
+
+At $2\nu_0$: $K = 2h\nu_0 - h\nu_0 = h\nu_0$.
+
+At $4\nu_0$: $K'' = 4h\nu_0 - h\nu_0 = 3h\nu_0 = 3K$.
+
+- $2K$ assumes $K_{max} \propto \nu$ (forgetting the work function).
+- $K$ confuses kinetic energy with the photoelectric current, which depends on intensity, not frequency.', 'hard', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u18-e1', 'U18', 'Bohr model', 'mcq', 'The ground-state energy of the hydrogen atom is $-13.6\ \text{eV}$. What is the energy of the electron in the $n = 2$ level?', '[{"id":"A","text":"$-6.8\\ \\text{eV}$"},{"id":"B","text":"$-3.4\\ \\text{eV}$"},{"id":"C","text":"$-1.51\\ \\text{eV}$"},{"id":"D","text":"$-54.4\\ \\text{eV}$"}]'::jsonb, 'B', null, 0, '$E_n = -\dfrac{13.6}{n^2}\ \text{eV}$, so $E_2 = -\dfrac{13.6}{4} = -3.4\ \text{eV}$.
+
+- $-6.8$ eV divides by $n$ instead of $n^2$.
+- $-1.51$ eV is the $n = 3$ level.
+- $-54.4$ eV multiplies by $n^2$.', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u18-m1', 'U18', 'Radioactive decay', 'numerical', 'A radioactive sample has a half-life of $10$ days. What percentage of the original nuclei remains undecayed after $30$ days?', null, null, 12.5, 0.001, '$30$ days is $3$ half-lives, so the fraction remaining is $\left(\tfrac12\right)^3 = \tfrac18 = 12.5\%$.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u18-m2', 'U18', 'Nuclear size and composition', 'mcq', 'Nuclear radius follows $R = R_0 A^{1/3}$. What is the ratio of the radius of a nucleus with mass number $216$ to that of one with mass number $27$?', '[{"id":"A","text":"$8$"},{"id":"B","text":"$4$"},{"id":"C","text":"$2^{1/3}$"},{"id":"D","text":"$2$"}]'::jsonb, 'D', null, 0, '$\dfrac{R_1}{R_2} = \left(\dfrac{216}{27}\right)^{1/3} = 8^{1/3} = 2$.
+
+- $8$ is the ratio of the mass numbers (and of the volumes).
+- $4$ is the ratio of the surface areas.', 'medium', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u18-h1', 'U18', 'Hydrogen spectrum', 'mcq', 'What is the ratio of the longest wavelength in the Lyman series of hydrogen to the longest wavelength in the Balmer series?', '[{"id":"A","text":"$\\dfrac{5}{27}$"},{"id":"B","text":"$\\dfrac{27}{5}$"},{"id":"C","text":"$\\dfrac{4}{9}$"},{"id":"D","text":"$\\dfrac{3}{4}$"}]'::jsonb, 'A', null, 0, 'The longest wavelength in each series comes from the smallest energy jump into the series'' lower level.
+
+- Lyman ($2 \to 1$): $\dfrac{1}{\lambda_L} = R\left(1 - \dfrac14\right) = \dfrac{3R}{4}$.
+- Balmer ($3 \to 2$): $\dfrac{1}{\lambda_B} = R\left(\dfrac14 - \dfrac19\right) = \dfrac{5R}{36}$.
+
+$$\frac{\lambda_L}{\lambda_B} = \frac{5R/36}{3R/4} = \frac{5}{27}.$$
+
+- $27/5$ inverts the ratio.
+- $4/9$ compares $1/n^2$ values instead of the differences.', 'hard', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u19-e1', 'U19', 'Logic gates', 'mcq', 'Both inputs of a NAND gate are connected together and driven by a single input $A$. Which gate does the circuit act as?', '[{"id":"A","text":"AND"},{"id":"B","text":"OR"},{"id":"C","text":"NOT"},{"id":"D","text":"NOR"}]'::jsonb, 'C', null, 0, 'Output $= \overline{A \cdot A} = \overline{A}$, so the circuit is a NOT gate (inverter).', 'easy', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u19-m1', 'U19', 'Rectifiers', 'mcq', 'A full-wave rectifier is fed from the $50\ \text{Hz}$ mains. What is the fundamental frequency of the ripple in its output?', '[{"id":"A","text":"$25\\ \\text{Hz}$"},{"id":"B","text":"$50\\ \\text{Hz}$"},{"id":"C","text":"$100\\ \\text{Hz}$"},{"id":"D","text":"$0\\ \\text{Hz}$"}]'::jsonb, 'C', null, 0, 'A full-wave rectifier conducts on both half-cycles, so the output has two pulses per input cycle: ripple frequency $= 2 \times 50 = 100\ \text{Hz}$.
+
+$50$ Hz is the ripple of a *half*-wave rectifier.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u19-m2', 'U19', 'Semiconductors', 'mcq', 'Pure silicon is doped with a small amount of phosphorus (a pentavalent element). What is the result?', '[{"id":"A","text":"A p-type semiconductor with holes as majority carriers"},{"id":"B","text":"An n-type semiconductor with electrons as majority carriers"},{"id":"C","text":"An n-type semiconductor with holes as majority carriers"},{"id":"D","text":"An intrinsic semiconductor"}]'::jsonb, 'B', null, 0, 'Each phosphorus atom has five valence electrons; four form covalent bonds with silicon and the fifth is easily freed. Phosphorus is a donor, so the material is n-type and electrons are the majority carriers.
+
+Trivalent dopants (boron, aluminium) make p-type material.', 'medium', 'conceptual', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;
+insert into questions (external_id, unit_id, subtopic, type, stem, options, correct_option, numeric_answer, tolerance, solution, difficulty, skill, source_kind, source_year, source_shift, figure_url, status) values ('dev-u19-h1', 'U19', 'Zener diode', 'mcq', 'A $6\ \text{V}$ Zener diode is used with a $15\ \text{V}$ supply and a $300\ \Omega$ series resistor. A $1.5\ \text{k}\Omega$ load is connected across the Zener. What current flows through the Zener diode?', '[{"id":"A","text":"$30\\ \\text{mA}$"},{"id":"B","text":"$4\\ \\text{mA}$"},{"id":"C","text":"$34\\ \\text{mA}$"},{"id":"D","text":"$26\\ \\text{mA}$"}]'::jsonb, 'D', null, 0, 'The Zener holds the load at $6\ \text{V}$.
+
+- Current through the series resistor: $I = \dfrac{15 - 6}{300} = 30\ \text{mA}$.
+- Load current: $I_L = \dfrac{6}{1500} = 4\ \text{mA}$.
+- Zener current: $I_Z = I - I_L = 26\ \text{mA}$.
+
+- $30$ mA forgets the load.
+- $34$ mA adds the load current instead of subtracting it.', 'hard', 'numerical', 'dev_seed', null, null, null, 'live') on conflict (external_id) do nothing;

@@ -50,3 +50,21 @@ decisions are appended at the end of each section.
 - **"Time limit overridden to 20 s in test config"** is a second `next dev` server on port 3101
   with `TIME_LIMIT_MS=20000` (and its own `distDir`). `TIME_LIMIT_MS` is the only env override of
   `content/config.json`.
+
+## Content and import
+
+- **Dev seed design:** numerical questions are all medium (one per unit in 17 units); every
+  numeric answer in `dev_seed.json` was computed by a script, not typed. Distractors are built
+  from named mistakes, explained in each solution. The questions are original, not copied from
+  past papers.
+- **Diagnostic order:** syllabus order for each unit's first question, then the second question of
+  the two-question units. Units never repeat back to back. The 6 numericals land mostly in the
+  second half, like Section B of the real paper.
+- **Re-import keeps status.** An upsert updates content but not `status`, so a question an admin
+  retired stays retired. Rows with identical content are not touched, which makes repeat imports
+  report "unchanged". New `ai_variant` imports start `in_review`.
+- **Relative paths for `pnpm --dir apps/web import-questions <file>`** resolve against the
+  directory the command was run from (`INIT_CWD`), not `apps/web`.
+- **Math rendering** uses `katex.renderToString` directly in a small Markdown renderer
+  (`components/math-text.tsx`) instead of `react-katex`, so it works in server components.
+  Supported Markdown: paragraphs, `-`/`1.` lists, `**bold**`, `$…$`, `$$…$$`, and `\$` for a literal dollar.
