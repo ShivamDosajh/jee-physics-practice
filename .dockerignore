@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/.next-*
+**/.venv
+**/__pycache__
+**/.env
+**/.env.*
+apps/web/test-results
+apps/web/playwright-report
+.git
+supabase/.temp
+supabase/.branches

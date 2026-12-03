@@ -176,3 +176,16 @@ decisions are appended at the end of each section.
 - **Flags page** can dismiss flags (an in-review flagged question goes back live) or retire the
   question.
 - **Jobs page Retry** resets `tries` to 0 and, for analysis jobs, `analysis_status` to pending.
+
+## Deployment (M7)
+
+- **The worker image is built from the repository root** (`docker build -f worker/Dockerfile .`)
+  so it can include `content/`; `CONTENT_DIR=/app/content`. It installs dependencies from
+  `uv.lock` with `--frozen --no-dev` and runs as a non-root user. Verified to build and start
+  here; the sandbox needed its proxy CA added through a separate, uncommitted Dockerfile copy.
+- **Prepared statements are turned off when `DATABASE_URL` uses port 6543** (Supabase's
+  transaction pooler, the usual choice for Vercel functions). The worker should use the direct or
+  session-pooler URL (port 5432), because it relies on transactions spanning several statements
+  and an advisory lock.
+- **The 5 live-mode runs are not done in this build** (agreed scope); README section "Live smoke
+  test" lists the steps and checks.
