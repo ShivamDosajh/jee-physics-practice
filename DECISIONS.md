@@ -148,3 +148,31 @@ decisions are appended at the end of each section.
   (re-running is a no-op once it is `ready`). A short bank stores `status = 'failed'` with the
   debug object; a job that fails for good also records a failed set, which the dashboard and
   report page show as "Your next set isn't ready yet".
+
+## Generation and admin (M6)
+
+- **SymPy allow-list.** Beyond the spec's character set and function names: identifiers with `__`,
+  a leading `_` or a Python keyword (`lambda`, `import`, ...) are rejected, as is any call to a
+  name outside the function list and a number directly followed by a name (`2x`, `1e5`).
+  `parse_expr` gets only Symbol/Integer/Float/Rational and the allowed functions. The check runs in
+  `python -m worker.verify` as a subprocess with a 5 s timeout; the parent checks the allow-list
+  first too.
+- **Systems of equations** are solved for all unknowns after substituting `knowns`; the real
+  solution for `target` closest to the stated answer is compared (1%).
+- **MCQ option values** are read from option text (`$12.5\ \text{m}$`, `$3 \times 10^{4}$`); if
+  any option is not a plain number, the option-distinctness check does not apply. The close
+  option must also be the correct one. An MCQ whose correct option is not a plain number cannot
+  be compared with SymPy, so it is treated like a conceptual question (two blind solves).
+- **The generator's type must match the request**; otherwise the variant fails. A difficulty
+  mismatch is recorded in `checks` but does not fail it.
+- **A generator output that fails validation twice is discarded** (there is no valid question to
+  store as `draft`). API errors fail the job so it is retried.
+- **`verification` also stores the variant's `check` block**, for the review page.
+- **Review edits** keep the question `in_review`; edit re-validates with the import schema.
+  Approve → `live`, Reject → `retired`.
+- **Labels page:** agreement rate = share of reviewed explanations where the admin's verdict equals
+  the model's (shown alongside verdict + mistake agreement). Only explanations not yet reviewed are
+  sampled.
+- **Flags page** can dismiss flags (an in-review flagged question goes back live) or retire the
+  question.
+- **Jobs page Retry** resets `tries` to 0 and, for analysis jobs, `analysis_status` to pending.
