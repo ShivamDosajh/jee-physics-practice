@@ -22,7 +22,17 @@ SWEEP_INTERVAL_S = 60.0
 STALE_RUNNING_MINUTES = 15
 
 
-def handlers() -> dict[str, Callable[[psycopg.Connection, dict[str, Any]], None]]:
+Handler = Callable[[psycopg.Connection, dict[str, Any]], None]
+
+
+def before_hooks() -> dict[str, Handler]:
+    """Steps that run (autocommit) before the job's transaction, e.g. visible status changes."""
+    from .jobs.analyze_attempt import before as analyze_before
+
+    return {"analyze_attempt": analyze_before}
+
+
+def handlers() -> dict[str, Handler]:
     from .jobs.analyze_attempt import run as analyze_attempt
     from .jobs.assemble_set import run as assemble_set
     from .jobs.generate_variants import run as generate_variants
@@ -71,13 +81,18 @@ def on_assemble_failed(conn: psycopg.Connection, payload: dict[str, Any]) -> Non
     mark_set_failed(conn, payload)
 
 
-def run_one(conn: psycopg.Connection, registry: dict[str, Callable]) -> bool:
+def run_one(conn: psycopg.Connection, registry: dict[str, Handler], hooks: dict[str, Handler] | None = None) -> bool:
+    """Claims and runs one job. The handler and the 'done' mark share one transaction."""
     job = claim_job(conn)
     if not job:
         return False
     log.info("job %s %s %s", job["id"], job["type"], job["payload"])
     try:
         handler = registry[job["type"]]
+        hook = (hooks or {}).get(job["type"])
+        if hook:
+            with conn.transaction():
+                hook(conn, job["payload"])
         with conn.transaction():
             handler(conn, job["payload"])
             conn.execute("update jobs set status = 'done', updated_at = now() where id = %s", (job["id"],))
@@ -111,6 +126,7 @@ def main() -> None:
     signal.signal(signal.SIGINT, _stop)
 
     registry = handlers()
+    hooks = before_hooks()
     conn = connect()
     conn.autocommit = True  # each unit of work opens its own transaction block
     print(f"worker started (LLM_MODE={llm_mode()})", flush=True)
@@ -122,7 +138,7 @@ def main() -> None:
                 expire_stale_attempts(conn)
                 requeue_stale_running(conn)
                 last_sweep = now
-            while not stop and run_one(conn, registry):
+            while not stop and run_one(conn, registry, hooks):
                 pass
         except psycopg.OperationalError as exc:
             log.error("database error, reconnecting: %s", exc)

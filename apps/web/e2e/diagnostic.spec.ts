@@ -97,4 +97,22 @@ test("diagnostic: answer 20, skip 10, reopen 2 from review, submit; no answers l
   expect(jobs).toBe(1);
 
   expect(leaks).toEqual([]);
+
+  // Mock-mode analysis: the report appears within 10 s of finishing.
+  await expect(page.getByTestId("radar")).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId("review-item")).toHaveCount(30);
+  await expect(page.getByTestId("score")).toHaveText(`${a.score} / 120`);
+  const [r] = await sql`select json from reports where attempt_id = ${attemptId}`;
+  const h = r.json.headline;
+  expect(h.correct + h.wrong + h.skipped + h.not_reached).toBe(30);
+  expect([h.correct + h.wrong, h.skipped]).toEqual([22, 8]);
+  const [{ n: masteryRows }] = await sql`select count(*)::int as n from mastery m join attempts a on a.user_id = m.user_id where a.id = ${attemptId}`;
+  expect(masteryRows).toBe(19);
+
+  // Filters and the accordion.
+  await page.getByRole("button", { name: /^Skipped \(8\)/ }).click();
+  await expect(page.getByTestId("review-item")).toHaveCount(8);
+  await page.getByRole("button", { name: /^All \(30\)/ }).click();
+  await page.getByTestId("review-item").first().locator("summary").first().click();
+  await expect(page.getByText("Full solution").first()).toBeVisible();
 });

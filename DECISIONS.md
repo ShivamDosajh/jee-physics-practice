@@ -91,3 +91,31 @@ decisions are appended at the end of each section.
   server (which decides) reports the attempt finished.
 - **Numerical answers are validated as text** (`^-?\d+(\.\d{1,4})?$`). JSON numbers are accepted
   if their plain form matches. `.5`, `5.`, `+5` and exponents are rejected with 422.
+
+## Analysis and report (M4)
+
+- **`analysis_status = 'running'` is set in its own short transaction before the job's main
+  transaction** (a per-job `before` hook in `worker/main.py`), so the page can see it. Everything
+  else (verdicts, mastery, history, question stats, report, the `assemble_set` job, job `done`)
+  commits together, so a retry never double-counts. A job whose report already exists just
+  marks the attempt done; a job for a deleted attempt is a no-op.
+- **Live LLM calls use `messages.create` with the spec's "Return JSON only" prompts**, then parse
+  the JSON and validate it with Pydantic, retrying once with the validation error appended, as
+  section 5 describes. The SDK itself retries rate limits, overloads and network errors
+  (`max_retries=4`, 300 s timeout). A refusal counts like invalid output.
+- **Report text is one call per report** covering all tested units (`prompts/report_text.md`);
+  if it fails, the mock's template sentence is used for every unit.
+- **Evidence for a wrong answer with verdict `right` is 0.5** whatever the mistake type: the table
+  only covers `partial` with "other" mistakes, and a right method with a wrong answer is an
+  execution error.
+- **The mistake breakdown counts wrong answers only.** A wrong answer with no usable explanation,
+  or with `mistake_type = 'none'`, counts as `unknown`; so the bars always sum to the wrong count.
+- **Method lens:** `explained` = answered items with an analysed explanation (at least 15 non-space
+  characters); `right_pct` = share of `right` verdicts among the usable ones (excluding
+  `insufficient`), `null` when none are usable.
+- **Strengths and gaps use only units tested in this attempt.** Gaps exclude the strengths, so a
+  unit never appears in both. `not_assessed` lists units with no mastery at all.
+- **`question_stats` counts answered items only** (skips are not attempts at the question).
+- **Mock analysis marks short text `insufficient` with `mistake_type = 'none'`.**
+- **Radar axis labels wrap onto several lines**, with "(low confidence)" / "(not assessed)" on
+  their own line, so all 8 axes fit at 360 px.

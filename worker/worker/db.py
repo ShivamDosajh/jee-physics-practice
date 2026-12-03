@@ -8,12 +8,16 @@ from typing import Any
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
+from psycopg.types.numeric import FloatLoader
 
 from .config import database_url
 
 
 def connect(autocommit: bool = False) -> psycopg.Connection[dict[str, Any]]:
-    return psycopg.connect(database_url(), row_factory=dict_row, autocommit=autocommit)
+    conn = psycopg.connect(database_url(), row_factory=dict_row, autocommit=autocommit)
+    # numeric columns come back as float, not Decimal (scores, tolerances, answers).
+    conn.adapters.register_loader("numeric", FloatLoader)
+    return conn
 
 
 def jsonb(value: Any) -> Jsonb:
