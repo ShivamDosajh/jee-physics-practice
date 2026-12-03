@@ -68,3 +68,26 @@ decisions are appended at the end of each section.
 - **Math rendering** uses `katex.renderToString` directly in a small Markdown renderer
   (`components/math-text.tsx`) instead of `react-katex`, so it works in server components.
   Supported Markdown: paragraphs, `-`/`1.` lists, `**bold**`, `$…$`, `$$…$$`, and `\$` for a literal dollar.
+
+## Test engine
+
+- **The engine is a pure reducer** (`lib/engine.ts`) over an attempt snapshot; `lib/attempt.ts`
+  locks the row, runs it and persists the diff. Times come from the database clock
+  (`clock_timestamp()`), the same clock the worker's expiry sweep uses.
+- **Idempotent repeats.** A repeated Submit, Skip, Next or Reopen whose effect is already applied
+  returns 200 with the current state; anything else at the wrong position is 409 with the state.
+  Heartbeats ignore a stale `position` and credit the server's current item.
+- **"Submit test" is only accepted in phase `review`** (409 otherwise). Quit works anywhere.
+- **Reads (`GET` and page loads) also run the expiry, time-out and reasoning auto-advance checks**
+  under the lock, without crediting time.
+- **Displayed time left subtracts uncredited time since the last heartbeat** (capped at 15 s,
+  not while reasoning). Without it, a reload showed up to 10 s more time than the countdown had.
+  Stored `elapsed_ms` still only changes on heartbeats.
+- **The final reasoning autosave is accepted even if it is the request that triggers the 3-minute
+  auto-advance**, so the last few words typed are not lost.
+- **The client applies the state returned by each mutation** instead of a separate GET; every
+  mutation returns the full current state (200, or 409 with `state`).
+- **When the local countdown reaches 0, the client sends a heartbeat every second** until the
+  server (which decides) reports the attempt finished.
+- **Numerical answers are validated as text** (`^-?\d+(\.\d{1,4})?$`). JSON numbers are accepted
+  if their plain form matches. `.5`, `5.`, `+5` and exponents are rejected with 422.

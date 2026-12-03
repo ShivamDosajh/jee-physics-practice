@@ -43,3 +43,40 @@ export async function loginAsTestAdmin(page: Page) {
     await expect(page).toHaveURL(/\/dashboard/);
   }
 }
+
+/** Reads "Question N of 30" from the header, or null on the review screen. */
+export async function currentQuestionNumber(page: Page): Promise<number | null> {
+  const header = page.getByText(/^Question \d+ of 30$/);
+  if (!(await header.isVisible())) return null;
+  const m = /Question (\d+) of 30/.exec((await header.textContent()) ?? "");
+  return m ? Number(m[1]) : null;
+}
+
+/** Answers the question on screen (option via keyboard, or a number), then handles the reasoning screen. */
+export async function answerCurrent(page: Page, explanation: string | null, opts: { key?: "1" | "2" | "3" | "4"; numeric?: string } = {}) {
+  const numericInput = page.getByLabel("Your answer");
+  if (await numericInput.isVisible()) {
+    await numericInput.fill(opts.numeric ?? "5");
+  } else {
+    await page.locator("body").press(opts.key ?? "1");
+  }
+  await page.getByRole("button", { name: "Submit", exact: true }).click();
+  await expect(page.getByText("Answer saved.")).toBeVisible();
+  if (explanation) {
+    await page.getByLabel("Explain your reasoning (optional)").fill(explanation);
+    await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  }
+  await page.getByRole("button", { name: "Next question" }).click();
+  await expect(page.getByText("Answer saved.")).toBeHidden();
+}
+
+export async function skipCurrent(page: Page) {
+  await page.getByRole("button", { name: "Skip", exact: true }).click();
+}
+
+export async function startDiagnostic(page: Page) {
+  await page.goto("/dashboard");
+  await page.getByRole("button", { name: "Start diagnostic" }).click();
+  await expect(page).toHaveURL(/\/test\//);
+  await expect(page.getByText("Question 1 of 30")).toBeVisible();
+}
