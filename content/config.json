@@ -1,0 +1,21 @@
+{
+  "questions_per_test": 30,
+  "mcq_per_test": 24,
+  "numerical_per_test": 6,
+  "time_limit_ms": 4320000,
+  "marks": { "correct": 4, "wrong": -1, "unattempted": 0 },
+  "reasoning_pause_cap_ms": 180000,
+  "reasoning_max_chars": 500,
+  "heartbeat_interval_ms": 10000,
+  "heartbeat_max_credit_ms": 15000,
+  "attempt_expiry_ms": 86400000,
+  "pace_ms_per_question": 144000,
+  "slow_threshold_ms": 216000,
+  "guess_threshold_ms": 30000,
+  "analysis_confidence_threshold": 0.6,
+  "mastery_recent_weight": 0.6,
+  "difficulty_weights": { "easy": 0.8, "medium": 1.0, "hard": 1.3 },
+  "allocation": { "weak": 18, "middle": 8, "strong": 4, "max_per_unit": 4 },
+  "no_repeat_within_sets": 5,
+  "require_human_review": true
+}

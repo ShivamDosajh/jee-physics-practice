@@ -1,0 +1,91 @@
+{
+  "_note": "Subtopics drafted from the NTA JEE Main physics syllabus (reduced syllabus in force since 2024). NEEDS HUMAN REVIEW - see DECISIONS.md. Subtopic strings must match exactly wherever they are used.",
+  "clusters": [
+    { "id": "C1", "name": "Mechanics basics", "sort": 1 },
+    { "id": "C2", "name": "Rotation and gravitation", "sort": 2 },
+    { "id": "C3", "name": "Matter and heat", "sort": 3 },
+    { "id": "C4", "name": "Oscillations and waves", "sort": 4 },
+    { "id": "C5", "name": "Electrostatics and current", "sort": 5 },
+    { "id": "C6", "name": "Magnetism and EM induction", "sort": 6 },
+    { "id": "C7", "name": "Optics", "sort": 7 },
+    { "id": "C8", "name": "Modern physics and electronics", "sort": 8 }
+  ],
+  "units": [
+    {
+      "id": "U01", "name": "Units and measurements", "cluster_id": "C1", "class_level": 11, "sort": 1, "diagnostic_qs": 1,
+      "subtopics": ["SI units", "Dimensional analysis", "Significant figures", "Errors in measurement", "Vernier callipers and screw gauge"]
+    },
+    {
+      "id": "U02", "name": "Kinematics", "cluster_id": "C1", "class_level": 11, "sort": 2, "diagnostic_qs": 2,
+      "subtopics": ["Motion in a straight line", "Motion graphs", "Uniformly accelerated motion", "Relative velocity", "Vectors", "Projectile motion", "Uniform circular motion"]
+    },
+    {
+      "id": "U03", "name": "Laws of motion", "cluster_id": "C1", "class_level": 11, "sort": 3, "diagnostic_qs": 2,
+      "subtopics": ["Newton's laws", "Momentum and impulse", "Conservation of linear momentum", "Equilibrium of concurrent forces", "Friction", "Dynamics of circular motion"]
+    },
+    {
+      "id": "U04", "name": "Work, energy and power", "cluster_id": "C1", "class_level": 11, "sort": 4, "diagnostic_qs": 2,
+      "subtopics": ["Work done by a force", "Work-energy theorem", "Potential energy and conservative forces", "Conservation of mechanical energy", "Power", "Collisions", "Motion in a vertical circle"]
+    },
+    {
+      "id": "U05", "name": "Rotational motion", "cluster_id": "C2", "class_level": 11, "sort": 5, "diagnostic_qs": 2,
+      "subtopics": ["Centre of mass", "Torque and angular momentum", "Moment of inertia", "Parallel and perpendicular axis theorems", "Rigid body rotation", "Rolling motion", "Conservation of angular momentum"]
+    },
+    {
+      "id": "U06", "name": "Gravitation", "cluster_id": "C2", "class_level": 11, "sort": 6, "diagnostic_qs": 1,
+      "subtopics": ["Newton's law of gravitation", "Acceleration due to gravity", "Gravitational potential and potential energy", "Escape velocity", "Satellite motion", "Kepler's laws"]
+    },
+    {
+      "id": "U07", "name": "Properties of solids and liquids", "cluster_id": "C3", "class_level": 11, "sort": 7, "diagnostic_qs": 1,
+      "subtopics": ["Elasticity and Young's modulus", "Pressure and Pascal's law", "Viscosity and terminal velocity", "Bernoulli's principle", "Surface tension and capillarity", "Thermal expansion", "Calorimetry and latent heat", "Heat transfer"]
+    },
+    {
+      "id": "U08", "name": "Thermodynamics", "cluster_id": "C3", "class_level": 11, "sort": 8, "diagnostic_qs": 2,
+      "subtopics": ["Zeroth law and temperature", "First law of thermodynamics", "Thermodynamic processes", "Work in thermodynamic processes", "Second law and heat engines", "Carnot engine and refrigerators"]
+    },
+    {
+      "id": "U09", "name": "Kinetic theory of gases", "cluster_id": "C3", "class_level": 11, "sort": 9, "diagnostic_qs": 1,
+      "subtopics": ["Ideal gas equation", "Kinetic interpretation of temperature", "RMS speed", "Degrees of freedom and equipartition", "Specific heats of gases", "Mean free path"]
+    },
+    {
+      "id": "U10", "name": "Oscillations and waves", "cluster_id": "C4", "class_level": 11, "sort": 10, "diagnostic_qs": 2,
+      "subtopics": ["Simple harmonic motion", "Energy in SHM", "Spring and pendulum systems", "Wave motion and wave speed", "Superposition and standing waves", "Strings and organ pipes", "Beats"]
+    },
+    {
+      "id": "U11", "name": "Electrostatics", "cluster_id": "C5", "class_level": 12, "sort": 11, "diagnostic_qs": 2,
+      "subtopics": ["Coulomb's law", "Electric field", "Electric dipole", "Gauss's law", "Electric potential", "Capacitors", "Dielectrics and energy stored"]
+    },
+    {
+      "id": "U12", "name": "Current electricity", "cluster_id": "C5", "class_level": 12, "sort": 12, "diagnostic_qs": 2,
+      "subtopics": ["Ohm's law and drift velocity", "Resistivity and temperature", "Series and parallel resistors", "EMF and internal resistance", "Kirchhoff's laws", "Wheatstone bridge and metre bridge", "Electrical power"]
+    },
+    {
+      "id": "U13", "name": "Magnetic effects of current and magnetism", "cluster_id": "C6", "class_level": 12, "sort": 13, "diagnostic_qs": 2,
+      "subtopics": ["Biot-Savart law", "Ampere's law", "Force on moving charges", "Force and torque on current loops", "Moving coil galvanometer", "Magnetic dipole and bar magnet", "Magnetic materials"]
+    },
+    {
+      "id": "U14", "name": "Electromagnetic induction and alternating currents", "cluster_id": "C6", "class_level": 12, "sort": 14, "diagnostic_qs": 2,
+      "subtopics": ["Faraday's and Lenz's laws", "Motional EMF", "Eddy currents", "Self and mutual inductance", "AC circuits and reactance", "LCR resonance and power factor", "Transformers"]
+    },
+    {
+      "id": "U15", "name": "Electromagnetic waves", "cluster_id": "C6", "class_level": 12, "sort": 15, "diagnostic_qs": 1,
+      "subtopics": ["Displacement current", "Properties of EM waves", "Electromagnetic spectrum", "Energy and intensity of EM waves"]
+    },
+    {
+      "id": "U16", "name": "Optics", "cluster_id": "C7", "class_level": 12, "sort": 16, "diagnostic_qs": 2,
+      "subtopics": ["Reflection and mirrors", "Refraction and total internal reflection", "Lenses and lens maker's formula", "Prisms and dispersion", "Optical instruments", "Huygens principle and interference", "Young's double slit experiment", "Diffraction and polarisation"]
+    },
+    {
+      "id": "U17", "name": "Dual nature of matter and radiation", "cluster_id": "C8", "class_level": 12, "sort": 17, "diagnostic_qs": 1,
+      "subtopics": ["Photoelectric effect", "Einstein's photoelectric equation", "Photon momentum and energy", "de Broglie wavelength"]
+    },
+    {
+      "id": "U18", "name": "Atoms and nuclei", "cluster_id": "C8", "class_level": 12, "sort": 18, "diagnostic_qs": 1,
+      "subtopics": ["Bohr model", "Hydrogen spectrum", "Nuclear size and composition", "Mass defect and binding energy", "Radioactive decay", "Nuclear fission and fusion"]
+    },
+    {
+      "id": "U19", "name": "Electronic devices", "cluster_id": "C8", "class_level": 12, "sort": 19, "diagnostic_qs": 1,
+      "subtopics": ["Semiconductors", "p-n junction diode", "Rectifiers", "Zener diode", "Special purpose diodes", "Logic gates"]
+    }
+  ]
+}

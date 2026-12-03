@@ -1,0 +1,141 @@
+"""Worker polling loop: claims jobs with FOR UPDATE SKIP LOCKED every 2 s (spec section 5)."""
+
+from __future__ import annotations
+
+import logging
+import signal
+import sys
+import time
+import traceback
+from typing import Any, Callable
+
+import psycopg
+
+from .attempts import expire_stale_attempts
+from .config import llm_mode
+from .db import connect
+
+log = logging.getLogger("worker")
+
+POLL_INTERVAL_S = 2.0
+SWEEP_INTERVAL_S = 60.0
+STALE_RUNNING_MINUTES = 15
+
+
+def handlers() -> dict[str, Callable[[psycopg.Connection, dict[str, Any]], None]]:
+    from .jobs.analyze_attempt import run as analyze_attempt
+    from .jobs.assemble_set import run as assemble_set
+    from .jobs.generate_variants import run as generate_variants
+
+    return {
+        "analyze_attempt": analyze_attempt,
+        "assemble_set": assemble_set,
+        "generate_variants": generate_variants,
+    }
+
+
+def claim_job(conn: psycopg.Connection) -> dict[str, Any] | None:
+    with conn.transaction():
+        job = conn.execute(
+            """select * from jobs where status = 'queued' and run_after <= now()
+               order by run_after, id limit 1 for update skip locked"""
+        ).fetchone()
+        if job:
+            conn.execute("update jobs set status = 'running', updated_at = now() where id = %s", (job["id"],))
+    return job
+
+
+def mark_failure(conn: psycopg.Connection, job: dict[str, Any], message: str) -> None:
+    """tries += 1; back to queued with run_after = now() + 2^tries minutes; failed after max_tries."""
+    tries = job["tries"] + 1
+    final = tries >= job["max_tries"]
+    with conn.transaction():
+        conn.execute(
+            """update jobs set tries = %s, last_error = %s, updated_at = now(),
+                 status = %s, run_after = now() + make_interval(mins => %s)
+               where id = %s""",
+            (tries, message[:4000], "failed" if final else "queued", 2**tries, job["id"]),
+        )
+        if final and job["type"] == "analyze_attempt":
+            conn.execute(
+                "update attempts set analysis_status = 'failed' where id = %s",
+                (job["payload"].get("attempt_id"),),
+            )
+        if final and job["type"] == "assemble_set":
+            on_assemble_failed(conn, job["payload"])
+
+
+def on_assemble_failed(conn: psycopg.Connection, payload: dict[str, Any]) -> None:
+    from .jobs.assemble_set import mark_set_failed
+
+    mark_set_failed(conn, payload)
+
+
+def run_one(conn: psycopg.Connection, registry: dict[str, Callable]) -> bool:
+    job = claim_job(conn)
+    if not job:
+        return False
+    log.info("job %s %s %s", job["id"], job["type"], job["payload"])
+    try:
+        handler = registry[job["type"]]
+        with conn.transaction():
+            handler(conn, job["payload"])
+            conn.execute("update jobs set status = 'done', updated_at = now() where id = %s", (job["id"],))
+        log.info("job %s done", job["id"])
+    except Exception as exc:  # noqa: BLE001 - any job error is recorded and retried
+        log.error("job %s failed: %s", job["id"], exc)
+        traceback.print_exc()
+        mark_failure(conn, job, f"{type(exc).__name__}: {exc}")
+    return True
+
+
+def requeue_stale_running(conn: psycopg.Connection) -> None:
+    """Jobs left 'running' by a crashed worker go back to the queue."""
+    with conn.transaction():
+        conn.execute(
+            """update jobs set status = 'queued', updated_at = now()
+               where status = 'running' and updated_at < now() - make_interval(mins => %s)""",
+            (STALE_RUNNING_MINUTES,),
+        )
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", stream=sys.stdout)
+    stop = False
+
+    def _stop(*_: Any) -> None:
+        nonlocal stop
+        stop = True
+
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGINT, _stop)
+
+    registry = handlers()
+    conn = connect()
+    conn.autocommit = True  # each unit of work opens its own transaction block
+    print(f"worker started (LLM_MODE={llm_mode()})", flush=True)
+    last_sweep = 0.0
+    while not stop:
+        try:
+            now = time.monotonic()
+            if now - last_sweep >= SWEEP_INTERVAL_S:
+                expire_stale_attempts(conn)
+                requeue_stale_running(conn)
+                last_sweep = now
+            while not stop and run_one(conn, registry):
+                pass
+        except psycopg.OperationalError as exc:
+            log.error("database error, reconnecting: %s", exc)
+            time.sleep(POLL_INTERVAL_S)
+            try:
+                conn = connect()
+                conn.autocommit = True
+            except psycopg.OperationalError:
+                pass
+            continue
+        time.sleep(POLL_INTERVAL_S)
+    log.info("worker stopped")
+
+
+if __name__ == "__main__":
+    main()

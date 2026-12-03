@@ -1,0 +1,25 @@
+[project]
+name = "jee-worker"
+version = "0.1.0"
+description = "Background worker: attempt analysis, mastery, tailored sets, question generation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "psycopg[binary]>=3.2",
+  "anthropic>=0.70",
+  "sympy>=1.13",
+  "pydantic>=2.9",
+  "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "hypothesis>=6.120",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv]
+package = false
