@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { ensureProfile, TEST_ADMIN_EMAIL, TEST_STUDENT_EMAIL } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient, createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type LoginState = { error?: string };
 
@@ -48,9 +48,18 @@ export async function testLogin(kind: "student" | "admin"): Promise<LoginState> 
   const email = kind === "admin" ? TEST_ADMIN_EMAIL : TEST_STUDENT_EMAIL;
   const password = process.env.TEST_ACCOUNT_PASSWORD || "test-password-123";
   const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  let { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error || !data.user) {
-    return { error: "Test account not found. Run `pnpm --dir apps/web seed-test-users` first." };
+    // First use on a fresh project: create the account (already confirmed), then sign in.
+    // Same result as `pnpm --dir apps/web seed-test-users`, for deployments where that can't run.
+    const created = await createSupabaseAdminClient().auth.admin.createUser({ email, password, email_confirm: true });
+    if (created.error && !/already/i.test(created.error.message)) {
+      return { error: `Couldn't create the test account: ${created.error.message}` };
+    }
+    ({ data, error } = await supabase.auth.signInWithPassword({ email, password }));
+  }
+  if (error || !data.user) {
+    return { error: "Test account sign-in failed. Check TEST_ACCOUNT_PASSWORD or run `pnpm --dir apps/web seed-test-users`." };
   }
   await finishSignIn(data.user);
   return {};
