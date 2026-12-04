@@ -6,6 +6,7 @@ import { sql, type TxSql } from "./db";
 import { reduce, type Action, type AttemptStatus, type ItemSnap, type ItemState, type Snapshot } from "./engine";
 import { grade, parseNumericInput, type Answer } from "./grading";
 import { sanitizeQuestion } from "./sanitize";
+import { kickWorker } from "./worker-kick";
 import type { Phase } from "./timer";
 
 /** A request against an attempt, as validated by the API layer. */
@@ -141,7 +142,8 @@ async function viewFor(tx: TxSql, attemptId: string, s: Snapshot, now: number): 
  */
 export async function runAttempt(attemptId: string, userId: string, req: AttemptRequest): Promise<AttemptResponse> {
   const cfg = getConfig();
-  return sql.begin(async (tx): Promise<AttemptResponse> => {
+  let finished = false;
+  const response = await sql.begin(async (tx): Promise<AttemptResponse> => {
     const [a] = await tx<AttemptRow[]>`
       select id, user_id, status, phase, current_position, reasoning_started_at, elapsed_ms,
              last_heartbeat_at, finished_at, score,
@@ -197,6 +199,7 @@ export async function runAttempt(attemptId: string, userId: string, req: Attempt
         on conflict (attempt_item_id) do update set text = excluded.text, updated_at = now()`;
     }
     if (result.finished) {
+      finished = true;
       await tx`insert into jobs (type, payload) values ('analyze_attempt', ${tx.json({ attempt_id: attemptId })})`;
     }
 
@@ -204,6 +207,8 @@ export async function runAttempt(attemptId: string, userId: string, req: Attempt
     if (!result.ok) return { status: 409, body: { error: result.error, state: view } };
     return { status: 200, body: view };
   });
+  if (finished) kickWorker(); // after commit, so the worker sees the analyze job
+  return response;
 }
 
 export class AttemptStartError extends Error {

@@ -120,6 +120,7 @@ The syllabus subtopics were drafted from the NTA syllabus and need a human revie
 | `VERIFIER_MODEL` | worker | Blind solving; a different model (default `claude-opus-5-5`) |
 | `MOCK_FAIL_VERIFY` | worker | `1` makes mock verification fail (tests the `draft` path) |
 | `CONTENT_DIR` | worker | Where `content/` is; set in the Docker image |
+| `GITHUB_DISPATCH_TOKEN`, `GITHUB_WORKER_REPO` | web | Optional: start the GitHub Actions worker when a test finishes |
 
 ## Deploying
 
@@ -175,6 +176,23 @@ Use the direct or session-pooler URL (port 5432). The worker needs outbound acce
 and `api.anthropic.com`, and no inbound ports. Any host that runs a long-lived container works
 (Fly.io, Railway, Render background worker, Cloud Run with min instances = 1 and CPU always
 allocated, a VM). It logs to stdout and stops cleanly on SIGTERM.
+
+### Free option: the worker on GitHub Actions
+
+Instead of an always-on container, the worker can run on GitHub Actions, which is free for
+public repositories. `.github/workflows/worker.yml` runs `python -m worker.main --drain`, which
+processes jobs until the queue has been empty for a few seconds, then exits.
+
+1. In the GitHub repository: **Settings → Secrets and variables → Actions → New repository
+   secret**, named `DATABASE_URL`, with the Supabase **session pooler** URL (port 5432).
+2. To start the worker as soon as a test finishes, create a fine-grained personal access token
+   with access to this repository only and **Actions: Read and write**. Add it to Vercel as
+   `GITHUB_DISPATCH_TOKEN`, with `GITHUB_WORKER_REPO=<owner>/<repo>`. Without it, the
+   10-minute schedule still runs the worker, so reports just take longer to appear.
+3. Reports then appear about 1–2 minutes after a test ends (runner start-up time).
+
+GitHub pauses scheduled workflows in repositories with no activity for 60 days; the website's
+dispatch calls still work.
 
 ### 4. Live smoke test (milestone 7)
 

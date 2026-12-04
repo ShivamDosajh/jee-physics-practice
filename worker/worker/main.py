@@ -114,7 +114,15 @@ def requeue_stale_running(conn: psycopg.Connection) -> None:
         )
 
 
-def main() -> None:
+DRAIN_IDLE_POLLS = 3  # --drain exits after this many empty polls in a row
+DRAIN_MAX_SECONDS = 20 * 60
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Runs forever, or with --drain until the queue has nothing runnable (for scheduled runners
+    such as GitHub Actions, which start the worker on demand instead of keeping it running)."""
+    args = sys.argv[1:] if argv is None else argv
+    drain = "--drain" in args
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s", stream=sys.stdout)
     stop = False
 
@@ -129,17 +137,23 @@ def main() -> None:
     hooks = before_hooks()
     conn = connect()
     conn.autocommit = True  # each unit of work opens its own transaction block
-    print(f"worker started (LLM_MODE={llm_mode()})", flush=True)
+    print(f"worker started (LLM_MODE={llm_mode()}{', drain' if drain else ''})", flush=True)
     last_sweep = 0.0
+    idle_polls = 0
+    started = time.monotonic()
     while not stop:
+        if drain and (idle_polls >= DRAIN_IDLE_POLLS or time.monotonic() - started > DRAIN_MAX_SECONDS):
+            break
         try:
             now = time.monotonic()
             if now - last_sweep >= SWEEP_INTERVAL_S:
                 expire_stale_attempts(conn)
                 requeue_stale_running(conn)
                 last_sweep = now
+            ran = False
             while not stop and run_one(conn, registry, hooks):
-                pass
+                ran = True
+            idle_polls = 0 if ran else idle_polls + 1
         except psycopg.OperationalError as exc:
             log.error("database error, reconnecting: %s", exc)
             time.sleep(POLL_INTERVAL_S)

@@ -189,3 +189,13 @@ decisions are appended at the end of each section.
   and an advisory lock.
 - **The 5 live-mode runs are not done in this build** (agreed scope); README section "Live smoke
   test" lists the steps and checks.
+
+## Free hosting
+
+- **The worker can run on GitHub Actions** (`--drain` mode: exit after 3 empty polls, at most
+  20 minutes per run). The website dispatches the workflow after the transaction that finishes
+  an attempt commits (and after an admin retries a job); a 10-minute schedule is the backstop.
+  The `concurrency` group keeps one run at a time. Reports take about 1–2 minutes instead of
+  seconds, the trade-off for not paying for an always-on container.
+- **The one-click test logins create their account on first use** through the admin API, for
+  hosted projects where `seed-test-users` cannot be run.

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireApiAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
+import { kickWorker } from "@/lib/worker-kick";
 
 /** Puts a failed job back in the queue with a fresh retry budget. */
 export async function retryJob(formData: FormData) {
@@ -17,5 +18,6 @@ export async function retryJob(formData: FormData) {
       await tx`update attempts set analysis_status = 'pending' where id = ${job.payload.attempt_id} and analysis_status = 'failed'`;
     }
   });
+  kickWorker();
   revalidatePath("/admin/jobs");
 }
